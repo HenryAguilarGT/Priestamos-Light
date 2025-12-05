@@ -81,7 +81,7 @@ class UserManagementController extends Controller
             User::ROLE_SUPER_ADMIN => 'Super Admin',
             User::ROLE_ADMIN => 'Admin',
             User::ROLE_LOAN_OFFICER => 'Loan Officer',
-            User::ROLE_VIEWER => 'Viewer',
+            User::ROLE_LOAN_OFFICIAL => 'Loan Official',
         ];
 
         return view('admin.users.edit', compact('user', 'roles'));

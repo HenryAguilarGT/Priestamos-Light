@@ -61,4 +61,51 @@ class PaymentSchedule extends Model
             default => 'badge-secondary',
         };
     }
+
+    /**
+     * Calculate days overdue
+     */
+    public function daysOverdue(): int
+    {
+        if ($this->isPaid() || $this->due_date->isFuture()) {
+            return 0;
+        }
+        
+        return now()->diffInDays($this->due_date, false) * -1;
+    }
+
+    /**
+     * Mark payment as late
+     */
+    public function markAsLate(): void
+    {
+        if ($this->status === self::STATUS_PENDING && $this->daysOverdue() > 0) {
+            $this->update(['status' => self::STATUS_LATE]);
+        }
+    }
+
+    /**
+     * Mark payment as missed (very overdue)
+     */
+    public function markAsMissed(): void
+    {
+        if ($this->status !== self::STATUS_PAID && $this->daysOverdue() > 15) {
+            $this->update(['status' => self::STATUS_MISSED]);
+        }
+    }
+
+    /**
+     * Record a payment
+     */
+    public function recordPayment(float $amount): void
+    {
+        $this->paid_amount += $amount;
+        
+        if ($this->paid_amount >= $this->amount_due) {
+            $this->status = self::STATUS_PAID;
+            $this->paid_date = now();
+        }
+        
+        $this->save();
+    }
 }

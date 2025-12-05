@@ -202,4 +202,53 @@ class Loan extends Model
     {
         return $query->where('status', self::STATUS_ACTIVE);
     }
+
+    /**
+     * Check if loan has late payments
+     */
+    public function hasLatePayments(): bool
+    {
+        return $this->paymentSchedules()
+            ->whereIn('status', [PaymentSchedule::STATUS_LATE, PaymentSchedule::STATUS_MISSED])
+            ->exists();
+    }
+
+    /**
+     * Get total amount paid
+     */
+    public function totalPaid(): float
+    {
+        return $this->paymentSchedules()->sum('paid_amount');
+    }
+
+    /**
+     * Get total outstanding balance
+     */
+    public function totalOutstanding(): float
+    {
+        $totalDue = $this->paymentSchedules()->sum('amount_due');
+        return max(0, $totalDue - $this->totalPaid());
+    }
+
+    /**
+     * Get next payment due
+     */
+    public function nextPaymentDue()
+    {
+        return $this->paymentSchedules()
+            ->where('status', '!=', PaymentSchedule::STATUS_PAID)
+            ->where('due_date', '>=', now())
+            ->orderBy('due_date')
+            ->first();
+    }
+
+    /**
+     * Get overdue payments count
+     */
+    public function overduePaymentsCount(): int
+    {
+        return $this->paymentSchedules()
+            ->whereIn('status', [PaymentSchedule::STATUS_LATE, PaymentSchedule::STATUS_MISSED])
+            ->count();
+    }
 }
