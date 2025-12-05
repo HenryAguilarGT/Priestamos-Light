@@ -16,7 +16,7 @@ class User extends Authenticatable
     const ROLE_SUPER_ADMIN = 'super_admin';
     const ROLE_ADMIN = 'admin';
     const ROLE_LOAN_OFFICER = 'loan_officer';
-    const ROLE_VIEWER = 'viewer';
+    const ROLE_LOAN_OFFICIAL = 'loan_official';
 
     /**
      * The attributes that are mass assignable.
@@ -113,8 +113,32 @@ class User extends Authenticatable
             self::ROLE_SUPER_ADMIN => 'Super Admin',
             self::ROLE_ADMIN => 'Admin',
             self::ROLE_LOAN_OFFICER => 'Loan Officer',
-            self::ROLE_VIEWER => 'Viewer',
+            self::ROLE_LOAN_OFFICIAL => 'Loan Official',
             default => 'Unknown',
         };
+    }
+
+    /**
+     * Check if user can create loans
+     */
+    public function canCreateLoans(): bool
+    {
+        return in_array($this->role, [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_LOAN_OFFICER]);
+    }
+
+    /**
+     * Check if user can approve/reject/condition loans
+     */
+    public function canApproveLoans(): bool
+    {
+        return in_array($this->role, [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_LOAN_OFFICIAL]);
+    }
+
+    /**
+     * Check if user can release loans
+     */
+    public function canReleaseLoans(): bool
+    {
+        return in_array($this->role, [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN]);
     }
 }

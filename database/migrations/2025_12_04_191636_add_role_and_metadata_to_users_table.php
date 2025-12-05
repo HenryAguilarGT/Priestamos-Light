@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['super_admin', 'admin', 'loan_officer', 'viewer'])->default('viewer')->after('email');
+            $table->enum('role', ['super_admin', 'admin', 'loan_officer', 'loan_official'])->default('loan_official')->after('email');
             $table->foreignId('created_by')->nullable()->constrained('users')->onDelete('set null')->after('role');
             $table->boolean('is_active')->default(true)->after('created_by');
         });

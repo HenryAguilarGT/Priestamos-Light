@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class PaymentSchedule extends Model
+{
+    use HasFactory;
+
+    // Status constants
+    const STATUS_PENDING = 'pending';
+    const STATUS_PAID = 'paid';
+    const STATUS_LATE = 'late';
+    const STATUS_MISSED = 'missed';
+
+    protected $fillable = [
+        'loan_id',
+        'payment_number',
+        'due_date',
+        'amount_due',
+        'principal_amount',
+        'interest_amount',
+        'paid_amount',
+        'paid_date',
+        'status',
+    ];
+
+    protected $casts = [
+        'due_date' => 'date',
+        'paid_date' => 'date',
+        'amount_due' => 'decimal:2',
+        'principal_amount' => 'decimal:2',
+        'interest_amount' => 'decimal:2',
+        'paid_amount' => 'decimal:2',
+    ];
+
+    public function loan()
+    {
+        return $this->belongsTo(Loan::class);
+    }
+
+    public function isPaid(): bool
+    {
+        return $this->status === self::STATUS_PAID;
+    }
+
+    public function isLate(): bool
+    {
+        return $this->status === self::STATUS_LATE;
+    }
+
+    public function getStatusBadgeClassAttribute(): string
+    {
+        return match($this->status) {
+            self::STATUS_PAID => 'badge-success',
+            self::STATUS_PENDING => 'badge-warning',
+            self::STATUS_LATE => 'badge-danger',
+            self::STATUS_MISSED => 'badge-danger',
+            default => 'badge-secondary',
+        };
+    }
+}

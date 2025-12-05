@@ -47,10 +47,10 @@ class AdminUserSeeder extends Seeder
 
         // Create Viewer
         User::create([
-            'name' => 'Jane Viewer',
-            'email' => 'viewer@prestamos.local',
+            'name' => 'Jane Loan Official',
+            'email' => 'official@prestamos.local',
             'password' => Hash::make('password'),
-            'role' => User::ROLE_VIEWER,
+            'role' => User::ROLE_LOAN_OFFICIAL,
             'created_by' => 1,
             'is_active' => true,
             'email_verified_at' => now(),
