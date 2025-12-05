@@ -9,41 +9,40 @@ use Carbon\Carbon;
 class PaymentScheduleService
 {
     /**
-     * Generate payment schedule for a loan
+     * Generate payment schedule for a loan using SIMPLE FLAT-RATE INTEREST
      */
     public function generateSchedule(Loan $loan): void
     {
         // Clear existing schedules
         $loan->paymentSchedules()->delete();
 
-        $amount = $loan->approved_amount ?? $loan->requested_amount;
-        $annualRate = $loan->interest_rate / 100;
+        $principal = $loan->approved_amount ?? $loan->requested_amount;
+        $monthlyRate = $loan->interest_rate / 100; // Convert percentage to decimal
         $frequency = $loan->payment_frequency;
         $termMonths = $loan->term_months;
 
-        // Calculate number of payments
+        // Calculate TOTAL INTEREST (Simple Interest: Principal × Rate × Time)
+        $totalInterest = $principal * $monthlyRate * $termMonths;
+        
+        // Total amount to pay
+        $totalAmount = $principal + $totalInterest;
+
+        // Calculate number of payments based on frequency
         $numPayments = match($frequency) {
-            'weekly' => $termMonths * 4,
-            'biweekly' => $termMonths * 2,
-            'monthly' => $termMonths,
+            'weekly' => $termMonths * 4,      // 4 weeks per month
+            'biweekly' => $termMonths * 2,    // 2 payments per month
+            'monthly' => $termMonths,          // 1 payment per month
         };
 
-        // Calculate period interest rate
-        $periodRate = match($frequency) {
-            'weekly' => $annualRate / 52,
-            'biweekly' => $annualRate / 26,
-            'monthly' => $annualRate / 12,
-        };
+        // Equal payment amount (flat rate)
+        $paymentAmount = $totalAmount / $numPayments;
+        
+        // Interest per payment (equal distribution)
+        $interestPerPayment = $totalInterest / $numPayments;
+        
+        // Principal per payment (equal distribution)
+        $principalPerPayment = $principal / $numPayments;
 
-        // Calculate payment amount using amortization formula
-        if ($periodRate > 0) {
-            $paymentAmount = $amount * ($periodRate * pow(1 + $periodRate, $numPayments)) / 
-                             (pow(1 + $periodRate, $numPayments) - 1);
-        } else {
-            $paymentAmount = $amount / $numPayments;
-        }
-
-        $balance = $amount;
         $startDate = $loan->released_at ? Carbon::parse($loan->released_at) : now();
 
         // Generate each payment
@@ -55,27 +54,15 @@ class PaymentScheduleService
                 'monthly' => $startDate->copy()->addMonths($i),
             };
 
-            // Calculate interest and principal
-            $interestAmount = $balance * $periodRate;
-            $principalAmount = $paymentAmount - $interestAmount;
-
-            // Last payment adjustment
-            if ($i == $numPayments) {
-                $principalAmount = $balance;
-                $paymentAmount = $principalAmount + $interestAmount;
-            }
-
             PaymentSchedule::create([
                 'loan_id' => $loan->id,
                 'payment_number' => $i,
                 'due_date' => $dueDate,
                 'amount_due' => round($paymentAmount, 2),
-                'principal_amount' => round($principalAmount, 2),
-                'interest_amount' => round($interestAmount, 2),
+                'principal_amount' => round($principalPerPayment, 2),
+                'interest_amount' => round($interestPerPayment, 2),
                 'status' => PaymentSchedule::STATUS_PENDING,
             ]);
-
-            $balance -= $principalAmount;
         }
     }
 }
