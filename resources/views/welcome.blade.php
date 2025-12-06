@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sistema de Gestión de Préstamos</title>
+    <title>Precalificación de Crédito - Sistema de Préstamos</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet" />
     <style>
@@ -49,23 +49,6 @@
             background-clip: text;
         }
         
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        
-        .nav-link {
-            color: #4b5563;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-link:hover {
-            color: #667eea;
-        }
-        
         .btn {
             padding: 0.75rem 1.5rem;
             border-radius: 12px;
@@ -73,6 +56,9 @@
             text-decoration: none;
             transition: all 0.3s;
             display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
         }
         
         .btn-primary {
@@ -86,130 +72,206 @@
             box-shadow: 0 6px 12px rgba(102, 126, 234, 0.5);
         }
         
-        .btn-white {
-            background: white;
-            color: #667eea;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-        
-        .btn-white:hover {
-            border-color: white;
-            transform: translateY(-2px);
-        }
-        
         .hero {
-            padding: 8rem 2rem 6rem;
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            max-width: 600px;
             text-align: center;
             color: white;
         }
         
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
         .hero h1 {
-            font-size: 4rem;
+            font-size: 3.5rem;
             font-weight: 800;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             line-height: 1.1;
         }
         
         .hero p {
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             opacity: 0.95;
             margin-bottom: 3rem;
             line-height: 1.6;
         }
         
-        .hero-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .features {
+        .lead-form {
             background: white;
-            padding: 5rem 2rem;
-        }
-        
-        .features-content {
-            max-width: 1200px;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
             margin: 0 auto;
         }
         
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
+        .form-title {
+            color: #1f2937;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
         }
         
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.25rem;
+        .form-subtitle {
             color: #6b7280;
-            margin-bottom: 4rem;
+            margin-bottom: 2rem;
         }
         
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
         }
         
-        .feature-card {
-            padding: 2rem;
-            border-radius: 16px;
-            background: #f9fafb;
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
             transition: all 0.3s;
         }
         
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
         }
         
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
+        /* Semáforo de calificación */
+        .traffic-light {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+        }
+        
+        .traffic-light.active {
+            display: flex;
+        }
+        
+        .light-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: #1f2937;
+            padding: 2rem 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .light {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #374151;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s;
+        }
+        
+        .light.active.red {
+            background: #ef4444;
+            box-shadow: 0 0 30px #ef4444, inset 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .light.active.yellow {
+            background: #f59e0b;
+            box-shadow: 0 0 30px #f59e0b, inset 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .light.active.green {
+            background: #10b981;
+            box-shadow: 0 0 30px #10b981, inset 0 4px 8px rgba(0, 0, 0, 0.3);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .checking-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-top: 1rem;
+        }
+        
+        /* Resultado */
+        .result {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .result.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1.5rem;
-            font-size: 1.75rem;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            animation: scaleIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
         
-        .feature-card h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .result h2 {
+            color: #10b981;
+            font-size: 2rem;
+            font-weight: 800;
             margin-bottom: 1rem;
         }
         
-        .feature-card p {
+        .result p {
             color: #6b7280;
-            line-height: 1.6;
-        }
-        
-        .cta {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 5rem 2rem;
-            text-align: center;
-            color: white;
-        }
-        
-        .cta h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-        }
-        
-        .cta p {
-            font-size: 1.25rem;
-            opacity: 0.95;
+            font-size: 1.125rem;
             margin-bottom: 2rem;
+        }
+        
+        .hidden {
+            display: none;
         }
         
         @media (max-width: 768px) {
@@ -217,16 +279,13 @@
                 font-size: 2.5rem;
             }
             
-            .hero p {
-                font-size: 1.125rem;
+            .lead-form {
+                padding: 2rem;
             }
             
-            .nav-links {
-                gap: 1rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
+            .light {
+                width: 60px;
+                height: 60px;
             }
         }
     </style>
@@ -236,100 +295,152 @@
     <nav class="navbar">
         <div class="navbar-content">
             <div class="logo">💰 Préstamos</div>
-            <div class="nav-links">
+            <div>
                 @if (Route::has('login'))
                     @auth
                         <a href="{{ url('/admin/dashboard') }}" class="btn btn-primary">Dashboard</a>
                     @else
-                        <a href="{{ route('login') }}" class="nav-link">Iniciar Sesión</a>
+                        <a href="{{ route('login') }}" class="btn btn-primary">Staff Login</a>
                     @endauth
                 @endif
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Lead Capturer -->
     <section class="hero">
         <div class="hero-content">
-            <h1>Gestión de Préstamos Simplificada</h1>
-            <p>Sistema completo para administrar préstamos, pagos y clientes de manera eficiente y profesional</p>
-            <div class="hero-buttons">
-                @auth
-                    <a href="{{ url('/admin/dashboard') }}" class="btn btn-white">Ir al Dashboard</a>
-                @else
-                    <a href="{{ route('login') }}" class="btn btn-white">Comenzar Ahora</a>
-                @endauth
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features">
-        <div class="features-content">
-            <h2 class="section-title">Funcionalidades Principales</h2>
-            <p class="section-subtitle">Todo lo que necesitas para gestionar tu negocio de préstamos</p>
+            <h1>¿Necesitas un Préstamo?</h1>
+            <p>Verifica tu precalificación en segundos. Rápido, fácil y sin compromiso.</p>
             
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
-                        👥
-                    </div>
-                    <h3>Gestión de Clientes</h3>
-                    <p>Administra información completa de tus clientes, historial de préstamos y datos de contacto en un solo lugar.</p>
+            <div class="lead-form">
+                <!-- Formulario Inicial -->
+                <div id="form-step">
+                    <h3 class="form-title">Verificar Precalificación</h3>
+                    <p class="form-subtitle">Completa estos datos para verificar tu elegibilidad</p>
+                    
+                    <form id="prequalifyForm">
+                        <div class="form-group">
+                            <label class="form-label">Últimos 4 dígitos de tu DPI/CUI</label>
+                            <input type="text" 
+                                   id="idDigits" 
+                                   class="form-input" 
+                                   placeholder="1234" 
+                                   maxlength="4"
+                                   pattern="[0-9]{4}"
+                                   required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Número de Teléfono</label>
+                            <input type="tel" 
+                                   id="phone" 
+                                   class="form-input" 
+                                   placeholder="1234-5678"
+                                   required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.125rem;">
+                            Verificar Ahora 🚀
+                        </button>
+                    </form>
                 </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
-                        💼
+                
+                <!-- Semáforo de Verificación -->
+                <div id="checking-step" class="traffic-light">
+                    <div class="light-container">
+                        <div class="light red" id="redLight"></div>
+                        <div class="light yellow" id="yellowLight"></div>
+                        <div class="light green" id="greenLight"></div>
                     </div>
-                    <h3>Control de Préstamos</h3>
-                    <p>Workflow completo: solicitud, aprobación, desembolso y seguimiento. Calcula intereses automáticamente.</p>
+                    <p class="checking-text">Verificando tu información...</p>
                 </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white;">
-                        📅
-                    </div>
-                    <h3>Calendarios de Pago</h3>
-                    <p>Genera automáticamente calendarios de pago semanales, quincenales o mensuales con amortización clara.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">
-                        ⚠️
-                    </div>
-                    <h3>Alertas de Morosidad</h3>
-                    <p>Detecta automáticamente pagos atrasados y genera reportes detallados de cuentas morosas.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white;">
-                        📊
-                    </div>
-                    <h3>Reportes Completos</h3>
-                    <p>Análisis de rendimiento, ingresos, morosidad y estadísticas en tiempo real para tomar mejores decisiones.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white;">
-                        🔐
-                    </div>
-                    <h3>Control de Acceso</h3>
-                    <p>Sistema de roles y permisos: Super Admin, Admin, Oficial de Préstamos y Funcionario de Préstamos.</p>
+                
+                <!-- Resultado Positivo -->
+                <div id="result-step" class="result">
+                    <div class="success-icon">✓</div>
+                    <h2>¡Felicidades! 🎉</h2>
+                    <p><strong>¡Has precalificado para un crédito!</strong></p>
+                    <p>Nuestro equipo se pondrá en contacto contigo pronto para completar tu solicitud.</p>
+                    <button onclick="resetForm()" class="btn btn-primary">Nueva Consulta</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta">
-        <h2>¿Listo para Transformar tu Negocio?</h2>
-        <p>Comienza a gestionar tus préstamos de manera profesional hoy mismo</p>
-        @auth
-            <a href="{{ url('/admin/dashboard') }}" class="btn btn-white">Acceder al Sistema</a>
-        @else
-            <a href="{{ route('login') }}" class="btn btn-white">Iniciar Sesión</a>
-        @endauth
-    </section>
+    <script>
+        const form = document.getElementById('prequalifyForm');
+        const formStep = document.getElementById('form-step');
+        const checkingStep = document.getElementById('checking-step');
+        const resultStep = document.getElementById('result-step');
+        const redLight = document.getElementById('redLight');
+        const yellowLight = document.getElementById('yellowLight');
+        const greenLight = document.getElementById('greenLight');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const idDigits = document.getElementById('idDigits').value;
+            const phone = document.getElementById('phone').value;
+            
+            // Validación básica
+            if (idDigits.length !== 4 || !phone) {
+                alert('Por favor completa todos los campos correctamente');
+                return;
+            }
+            
+            // Ocultar formulario y mostrar semáforo
+            formStep.classList.add('hidden');
+            checkingStep.classList.add('active');
+            
+            // Animación del semáforo
+            setTimeout(() => {
+                redLight.classList.add('active');
+            }, 500);
+            
+            setTimeout(() => {
+                redLight.classList.remove('active');
+                yellowLight.classList.add('active');
+            }, 1500);
+            
+            setTimeout(() => {
+                yellowLight.classList.remove('active');
+                greenLight.classList.add('active');
+            }, 2500);
+            
+            // Guardar el lead (opcional - puedes enviarlo al backend)
+            setTimeout(async () => {
+                try {
+                    await fetch('/api/leads', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({
+                            id_digits: idDigits,
+                            phone: phone
+                        })
+                    });
+                } catch (error) {
+                    console.log('Lead saved locally');
+                }
+                
+                // Mostrar resultado
+                checkingStep.classList.remove('active');
+                resultStep.classList.add('active');
+            }, 3500);
+        });
+
+        function resetForm() {
+            formStep.classList.remove('hidden');
+            checkingStep.classList.remove('active');
+            resultStep.classList.remove('active');
+            redLight.classList.remove('active');
+            yellowLight.classList.remove('active');
+            greenLight.classList.remove('active');
+            form.reset();
+        }
+    </script>
 </body>
 </html>

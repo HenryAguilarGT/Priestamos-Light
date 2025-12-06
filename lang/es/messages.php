@@ -6,6 +6,7 @@ return [
     'users' => 'Usuarios',
     'customers' => 'Clientes',
     'loans' => 'Préstamos',
+    'leads' => 'Prospectos',
     'payments' => 'Pagos',
     'reports' => 'Reportes',
     
