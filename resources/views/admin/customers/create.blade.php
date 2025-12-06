@@ -2,125 +2,108 @@
 
 @section('content')
 <div class="page-header">
-    <h1>Add New Customer</h1>
-    <p>Create a new customer profile</p>
+    <h1>{{ __('messages.create_new_customer') }}</h1>
 </div>
 
 <div class="card" style="max-width: 800px;">
     <form method="POST" action="{{ route('admin.customers.store') }}">
         @csrf
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-            <!-- First Name -->
-            <div class="form-group">
-                <label for="first_name" class="form-label">First Name *</label>
-                <input type="text" id="first_name" name="first_name" class="form-input" value="{{ old('first_name') }}" required autofocus>
-                @error('first_name')
-                    <span class="form-error">{{ $message }}</span>
-                @enderror
-            </div>
+        <div class="form-group">
+            <label class="form-label">{{ __('messages.first_name') }} *</label>
+            <input type="text" name="first_name" class="form-input" value="{{ old('first_name') }}" required>
+            @error('first_name')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
 
-            <!-- Last Name -->
-            <div class="form-group">
-                <label for="last_name" class="form-label">Last Name *</label>
-                <input type="text" id="last_name" name="last_name" class="form-input" value="{{ old('last_name') }}" required>
-                @error('last_name')
-                    <span class="form-error">{{ $message }}</span>
-                @enderror
-            </div>
+        <div class="form-group">
+            <label class="form-label">{{ __('messages.last_name') }} *</label>
+            <input type="text" name="last_name" class="form-input" value="{{ old('last_name') }}" required>
+            @error('last_name')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-            <!-- Email -->
             <div class="form-group">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" id="email" name="email" class="form-input" value="{{ old('email') }}">
-                @error('email')
-                    <span class="form-error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <!-- Phone -->
-            <div class="form-group">
-                <label for="phone" class="form-label">Phone *</label>
-                <input type="text" id="phone" name="phone" class="form-input" value="{{ old('phone') }}" required>
+                <label class="form-label">{{ __('messages.phone') }} *</label>
+                <input type="tel" name="phone" class="form-input" value="{{ old('phone') }}" required>
                 @error('phone')
-                    <span class="form-error">{{ $message }}</span>
+                    <div class="form-error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">{{ __('messages.email') }}</label>
+                <input type="email" name="email" class="form-input" value="{{ old('email') }}">
+                @error('email')
+                    <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-            <!-- ID Number -->
-            <div class="form-group">
-                <label for="id_number" class="form-label">ID Number *</label>
-                <input type="text" id="id_number" name="id_number" class="form-input" value="{{ old('id_number') }}" required>
-                @error('id_number')
-                    <span class="form-error">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <!-- Date of Birth -->
-            <div class="form-group">
-                <label for="date_of_birth" class="form-label">Date of Birth *</label>
-                <input type="date" id="date_of_birth" name="date_of_birth" class="form-input" value="{{ old('date_of_birth') }}" required>
-                @error('date_of_birth')
-                    <span class="form-error">{{ $message }}</span>
-                @enderror
-            </div>
-        </div>
-
-        <!-- Address -->
         <div class="form-group">
-            <label for="address" class="form-label">Address *</label>
-            <input type="text" id="address" name="address" class="form-input" value="{{ old('address') }}" required>
+            <label class="form-label">{{ __('messages.id_number') }} *</label>
+            <input type="text" name="id_number" class="form-input" value="{{ old('id_number') }}" required>
+            @error('id_number')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">{{ __('messages.date_of_birth') }} *</label>
+            <input type="date" name="date_of_birth" class="form-input" value="{{ old('date_of_birth') }}" required>
+            @error('date_of_birth')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">{{ __('messages.address') }}</label>
+            <input type="text" name="address" class="form-input" value="{{ old('address') }}">
             @error('address')
-                <span class="form-error">{{ $message }}</span>
+                <div class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem;">
-            <!-- City -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
             <div class="form-group">
-                <label for="city" class="form-label">City *</label>
-                <input type="text" id="city" name="city" class="form-input" value="{{ old('city') }}" required>
+                <label class="form-label">{{ __('messages.city') }}</label>
+                <input type="text" name="city" class="form-input" value="{{ old('city') }}">
                 @error('city')
-                    <span class="form-error">{{ $message }}</span>
+                    <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>
 
-            <!-- State -->
             <div class="form-group">
-                <label for="state" class="form-label">State</label>
-                <input type="text" id="state" name="state" class="form-input" value="{{ old('state') }}">
+                <label class="form-label">{{ __('messages.state') }}</label>
+                <input type="text" name="state" class="form-input" value="{{ old('state') }}">
                 @error('state')
-                    <span class="form-error">{{ $message }}</span>
+                    <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>
 
-            <!-- Zip Code -->
             <div class="form-group">
-                <label for="zip_code" class="form-label">Zip Code</label>
-                <input type="text" id="zip_code" name="zip_code" class="form-input" value="{{ old('zip_code') }}">
+                <label class="form-label">{{ __('messages.zip_code') }}</label>
+                <input type="text" name="zip_code" class="form-input" value="{{ old('zip_code') }}">
                 @error('zip_code')
-                    <span class="form-error">{{ $message }}</span>
+                    <div class="form-error">{{ $message }}</div>
                 @enderror
             </div>
         </div>
 
-        <!-- Notes -->
         <div class="form-group">
-            <label for="notes" class="form-label">Notes</label>
-            <textarea id="notes" name="notes" class="form-input" rows="3">{{ old('notes') }}</textarea>
+            <label class="form-label">{{ __('messages.notes') }}</label>
+            <textarea name="notes" class="form-input" rows="3">{{ old('notes') }}</textarea>
             @error('notes')
-                <span class="form-error">{{ $message }}</span>
+                <div class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
-        <!-- Submit Buttons -->
-        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-            <button type="submit" class="btn btn-primary">Create Customer</button>
-            <a href="{{ route('admin.customers.index') }}" class="btn" style="background: #e5e7eb; color: #374151;">Cancel</a>
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn btn-primary">{{ __('messages.create') }}</button>
+            <a href="{{ route('admin.customers.index') }}" class="btn" style="background: #e5e7eb; color: #374151;">{{ __('messages.cancel') }}</a>
         </div>
     </form>
 </div>

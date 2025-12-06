@@ -347,6 +347,7 @@
                         {{ __('messages.dashboard') }}
                     </a>
                 </li>
+                @if(auth()->user()->canManageUsers())
                 <li>
                     <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -355,6 +356,7 @@
                         {{ __('messages.users') }}
                     </a>
                 </li>
+                @endif
                 <li>
                     <a href="{{ route('admin.customers.index') }}" class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">

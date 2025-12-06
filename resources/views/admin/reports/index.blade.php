@@ -2,26 +2,26 @@
 
 @section('content')
 <div class="page-header">
-    <h1>Reports Dashboard</h1>
-    <p>Analytics and reporting</p>
+    <h1>{{ __('messages.reports_dashboard') }}</h1>
+    <p>{{ __('messages.analytics_reporting') }}</p>
 </div>
 
 <!-- Quick Stats -->
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
     <div class="card" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white;">
-        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Total Disbursed</h3>
+        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.total_disbursed') }}</h3>
         <p style="font-size: 1.75rem; font-weight: 700;">${{ number_format($stats['total_disbursed'], 2) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
-        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Total Collected</h3>
+        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.total_collected') }}</h3>
         <p style="font-size: 1.75rem; font-weight: 700;">${{ number_format($stats['total_collected'], 2) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white;">
-        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Active Loans</h3>
+        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.active_loans') }}</h3>
         <p style="font-size: 1.75rem; font-weight: 700;">{{ $stats['active_loans'] }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">
-        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Late Payments</h3>
+        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.late_payments') }}</h3>
         <p style="font-size: 1.75rem; font-weight: 700;">{{ $stats['late_payments'] }}</p>
     </div>
 </div>
@@ -36,8 +36,8 @@
                 </svg>
             </div>
             <div>
-                <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.25rem;">Missed Payments</h3>
-                <p style="font-size: 0.875rem; color: #6b7280;">Track overdue payments and contact customers</p>
+                <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.25rem;">{{ __('messages.missed_payments') }}</h3>
+                <p style="font-size: 0.875rem; color: #6b7280;">{{ __('messages.track_overdue_payments') }}</p>
             </div>
         </div>
     </a>
@@ -50,8 +50,8 @@
                 </svg>
             </div>
             <div>
-                <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.25rem;">Loan Performance</h3>
-                <p style="font-size: 0.875rem; color: #6b7280;">Analyze loan portfolio and success rates</p>
+                <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.25rem;">{{ __('messages.loan_performance') }}</h3>
+                <p style="font-size: 0.875rem; color: #6b7280;">{{ __('messages.analyze_portfolio') }}</p>
             </div>
         </div>
     </a>
@@ -64,8 +64,8 @@
                 </svg>
             </div>
             <div>
-                <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.25rem;">Revenue Report</h3>
-                <p style="font-size: 0.875rem; color: #6b7280;">Track collections and interest income</p>
+                <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.25rem;">{{ __('messages.revenue_report') }}</h3>
+                <p style="font-size: 0.875rem; color: #6b7280;">{{ __('messages.track_collections') }}</p>
             </div>
         </div>
     </a>

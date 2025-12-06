@@ -28,8 +28,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Redirect admin users to admin dashboard
-        $defaultRoute = auth()->user()->canManageUsers() 
+        // Redirect staff users to admin dashboard
+        $validAdminRoles = ['super_admin', 'admin', 'loan_officer', 'loan_official'];
+        $defaultRoute = in_array(auth()->user()->role, $validAdminRoles)
             ? route('admin.dashboard', absolute: false)
             : route('dashboard', absolute: false);
 

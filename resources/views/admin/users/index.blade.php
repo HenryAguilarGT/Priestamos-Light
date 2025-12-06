@@ -3,14 +3,14 @@
 @section('content')
 <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
     <div>
-        <h1>User Management</h1>
-        <p>Manage system users and their roles</p>
+        <h1>{{ __('messages.user_management') }}</h1>
+        <p>Gestionar usuarios del sistema y sus roles</p>
     </div>
     <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
         <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
         </svg>
-        Add New User
+        {{ __('messages.create_user') }}
     </a>
 </div>
 
@@ -19,13 +19,13 @@
         <table>
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                    <th>Created By</th>
-                    <th>Created At</th>
-                    <th style="text-align: right;">Actions</th>
+                    <th>{{ __('messages.name') }}</th>
+                    <th>{{ __('messages.email') }}</th>
+                    <th>{{ __('messages.role') }}</th>
+                    <th>{{ __('messages.status') }}</th>
+                    <th>{{ __('messages.created_by') }}</th>
+                    <th>{{ __('messages.created') }}</th>
+                    <th style="text-align: right;">{{ __('messages.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -53,9 +53,9 @@
                     </td>
                     <td>
                         @if($user->is_active)
-                            <span class="badge badge-success">Active</span>
+                            <span class="badge badge-success">{{ __('messages.active') }}</span>
                         @else
-                            <span class="badge badge-danger">Inactive</span>
+                            <span class="badge badge-danger">{{ __('messages.inactive') }}</span>
                         @endif
                     </td>
                     <td style="color: #6b7280; font-size: 0.875rem;">
@@ -66,22 +66,22 @@
                     </td>
                     <td>
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                            <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-primary">Edit</a>
+                            <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-primary">{{ __('messages.edit') }}</a>
                             
                             @if($user->id !== auth()->id())
                                 <form method="POST" action="{{ route('admin.users.toggle-status', $user) }}" style="display: inline;">
                                     @csrf
                                     <button type="submit" class="btn btn-sm {{ $user->is_active ? 'btn-danger' : 'btn-success' }}">
-                                        {{ $user->is_active ? 'Deactivate' : 'Activate' }}
+                                        {{ $user->is_active ? 'Desactivar' : 'Activar' }}
                                     </button>
                                 </form>
 
                                 <form method="POST" action="{{ route('admin.users.destroy', $user) }}" 
-                                      onsubmit="return confirm('Are you sure you want to delete this user?');"
+                                      onsubmit="return confirm('¿Está seguro que desea eliminar este usuario?');"
                                       style="display: inline;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    <button type="submit" class="btn btn-sm btn-danger">{{ __('messages.delete') }}</button>
                                 </form>
                             @endif
                         </div>
