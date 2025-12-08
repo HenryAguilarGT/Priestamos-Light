@@ -113,6 +113,17 @@ return [
     'disbursement_amount' => 'Monto Desembolsado',
     'disbursement_info' => 'Información de Desembolso',
     'select_method' => 'Seleccionar método',
+    'loan_simulator' => 'Simulador de Préstamo',
+    'simulate_loan' => 'Simular Préstamo',
+    'calculate' => 'Calcular',
+    'reset' => 'Limpiar',
+    'simulation_results' => 'Resultados de la Simulación',
+    'total_to_pay' => 'Total a Pagar',
+    'payment_per_period' => 'Pago por Período',
+    'number_of_payments' => 'Número de Pagos',
+    'payment_schedule_preview' => 'Vista Previa del Calendario',
+    'payment_no' => 'Pago No.',
+    'loan_data' => 'Datos del Préstamo',
     
     // Payment Frequencies
     'weekly' => 'Semanal',
