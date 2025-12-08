@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="page-header">
-    <h1>Edit User</h1>
-    <p>Update user information and permissions</p>
+    <h1>{{ __('messages.edit_user') }}</h1>
+    <p>Actualizar información y permisos del usuario</p>
 </div>
 
 <div class="card" style="max-width: 600px;">
@@ -13,7 +13,7 @@
 
         <!-- Name -->
         <div class="form-group">
-            <label for="name" class="form-label">Full Name *</label>
+            <label for="name" class="form-label">{{ __('messages.full_name') }} *</label>
             <input 
                 type="text" 
                 id="name" 
@@ -30,7 +30,7 @@
 
         <!-- Email -->
         <div class="form-group">
-            <label for="email" class="form-label">Email Address *</label>
+            <label for="email" class="form-label">{{ __('messages.email') }} *</label>
             <input 
                 type="email" 
                 id="email" 
@@ -46,7 +46,7 @@
 
         <!-- Role -->
         <div class="form-group">
-            <label for="role" class="form-label">Role *</label>
+            <label for="role" class="form-label">{{ __('messages.role') }} *</label>
             <select id="role" name="role" class="form-select" required>
                 @foreach($roles as $value => $label)
                     <option value="{{ $value }}" {{ old('role', $user->role) === $value ? 'selected' : '' }}>
@@ -69,7 +69,7 @@
                     {{ old('is_active', $user->is_active) ? 'checked' : '' }}
                     style="width: 18px; height: 18px; cursor: pointer;"
                 >
-                <span class="form-label" style="margin: 0;">Active Account</span>
+                <span class="form-label" style="margin: 0;">{{ __('messages.active_customer') }}</span>
             </label>
             @error('is_active')
                 <span class="form-error">{{ $message }}</span>
@@ -78,12 +78,12 @@
 
         <hr style="border: none; border-top: 1px solid var(--gray-200); margin: 2rem 0;">
 
-        <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Change Password (Optional)</h3>
-        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem;">Leave blank to keep current password</p>
+        <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem;">Cambiar Contraseña (Opcional)</h3>
+        <p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem;">Dejar en blanco para mantener la contraseña actual</p>
 
         <!-- Password -->
         <div class="form-group">
-            <label for="password" class="form-label">New Password</label>
+            <label for="password" class="form-label">Nueva Contraseña</label>
             <input 
                 type="password" 
                 id="password" 
@@ -97,7 +97,7 @@
 
         <!-- Password Confirmation -->
         <div class="form-group">
-            <label for="password_confirmation" class="form-label">Confirm New Password</label>
+            <label for="password_confirmation" class="form-label">Confirmar Nueva Contraseña</label>
             <input 
                 type="password" 
                 id="password_confirmation" 
@@ -108,8 +108,8 @@
 
         <!-- Submit Buttons -->
         <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-            <button type="submit" class="btn btn-primary">Update User</button>
-            <a href="{{ route('admin.users.index') }}" class="btn" style="background: #e5e7eb; color: #374151;">Cancel</a>
+            <button type="submit" class="btn btn-primary">{{ __('messages.update') }}</button>
+            <a href="{{ route('admin.users.index') }}" class="btn" style="background: #e5e7eb; color: #374151;">{{ __('messages.cancel') }}</a>
         </div>
     </form>
 </div>

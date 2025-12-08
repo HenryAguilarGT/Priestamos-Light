@@ -62,7 +62,7 @@
                         {{ $user->creator ? $user->creator->name : '—' }}
                     </td>
                     <td style="color: #6b7280; font-size: 0.875rem;">
-                        {{ $user->created_at->format('M d, Y') }}
+                        {{ $user->created_at->translatedFormat('d M Y') }}
                     </td>
                     <td>
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">

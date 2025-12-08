@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="page-header">
-    <h1>Create New User</h1>
-    <p>Add a new user to the system</p>
+    <h1>{{ __('messages.create_user') }}</h1>
+    <p>{{ __('messages.add_new_customer') }}</p>
 </div>
 
 <div class="card" style="max-width: 600px;">
@@ -12,7 +12,7 @@
 
         <!-- Name -->
         <div class="form-group">
-            <label for="name" class="form-label">Full Name *</label>
+            <label for="name" class="form-label">{{ __('messages.full_name') }}</label>
             <input 
                 type="text" 
                 id="name" 
@@ -29,7 +29,7 @@
 
         <!-- Email -->
         <div class="form-group">
-            <label for="email" class="form-label">Email Address *</label>
+            <label for="email" class="form-label">{{ __('messages.email') }}</label>
             <input 
                 type="email" 
                 id="email" 
@@ -45,9 +45,9 @@
 
         <!-- Role -->
         <div class="form-group">
-            <label for="role" class="form-label">Role *</label>
+            <label for="role" class="form-label">{{ __('messages.role') }}</label>
             <select id="role" name="role" class="form-select" required>
-                <option value="">Select a role</option>
+                <option value="">{{ __('messages.role') }}</option>
                 @foreach($roles as $value => $label)
                     <option value="{{ $value }}" {{ old('role') === $value ? 'selected' : '' }}>
                         {{ $label }}
@@ -61,7 +61,7 @@
 
         <!-- Password -->
         <div class="form-group">
-            <label for="password" class="form-label">Password *</label>
+            <label for="password" class="form-label">{{ __('messages.password') }}</label>
             <input 
                 type="password" 
                 id="password" 
@@ -76,7 +76,7 @@
 
         <!-- Password Confirmation -->
         <div class="form-group">
-            <label for="password_confirmation" class="form-label">Confirm Password *</label>
+            <label for="password_confirmation" class="form-label">{{ __('messages.password_confirmation') }}</label>
             <input 
                 type="password" 
                 id="password_confirmation" 
@@ -88,8 +88,8 @@
 
         <!-- Submit Buttons -->
         <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-            <button type="submit" class="btn btn-primary">Create User</button>
-            <a href="{{ route('admin.users.index') }}" class="btn" style="background: #e5e7eb; color: #374151;">Cancel</a>
+            <button type="submit" class="btn btn-primary">{{ __('messages.create_user') }}</button>
+            <a href="{{ route('admin.users.index') }}" class="btn" style="background: #e5e7eb; color: #374151;">{{ __('messages.cancel') }}</a>
         </div>
     </form>
 </div>

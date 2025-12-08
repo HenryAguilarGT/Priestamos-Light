@@ -93,7 +93,7 @@
                     </td>
                     <td>{{ $loan->term_months }}m / {{ ucfirst(__('messages.' . $loan->payment_frequency)) }}</td>
                     <td><span class="badge {{ $loan->status_badge_class }}">{{ $loan->status_name }}</span></td>
-                    <td style="color: #6b7280; font-size: 0.875rem;">{{ $loan->created_at->format('M d, Y') }}</td>
+                    <td style="color: #6b7280; font-size: 0.875rem;">{{ $loan->created_at->translatedFormat('d M Y') }}</td>
                     <td>
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
                             <a href="{{ route('admin.loans.show', $loan) }}" class="btn btn-sm btn-primary">{{ __('messages.view') }}</a>

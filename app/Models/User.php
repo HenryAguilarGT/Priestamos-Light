@@ -110,10 +110,10 @@ class User extends Authenticatable
     public function getRoleNameAttribute(): string
     {
         return match($this->role) {
-            self::ROLE_SUPER_ADMIN => 'Super Admin',
-            self::ROLE_ADMIN => 'Admin',
-            self::ROLE_LOAN_OFFICER => 'Loan Officer',
-            self::ROLE_LOAN_OFFICIAL => 'Loan Official',
+            self::ROLE_SUPER_ADMIN => __('messages.super_admin'),
+            self::ROLE_ADMIN => __('messages.admin'),
+            self::ROLE_LOAN_OFFICER => __('messages.loan_officer'),
+            self::ROLE_LOAN_OFFICIAL => __('messages.loan_official'),
             default => 'Unknown',
         };
     }

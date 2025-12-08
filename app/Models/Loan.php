@@ -149,16 +149,16 @@ class Loan extends Model
     public function getStatusNameAttribute(): string
     {
         return match($this->status) {
-            self::STATUS_PENDING => 'Pending Review',
-            self::STATUS_APPROVED => 'Approved',
-            self::STATUS_REJECTED => 'Rejected',
-            self::STATUS_CONDITIONED => 'Conditioned',
-            self::STATUS_PRE_AUTHORIZED => 'Pre-Authorized',
-            self::STATUS_RELEASED => 'Released',
-            self::STATUS_ACTIVE => 'Active',
-            self::STATUS_PAID_OFF => 'Paid Off',
-            self::STATUS_DEFAULTED => 'Defaulted',
-            self::STATUS_CANCELLED => 'Cancelled',
+            self::STATUS_PENDING => __('messages.pending_review'),
+            self::STATUS_APPROVED => __('messages.approved'),
+            self::STATUS_REJECTED => __('messages.rejected'),
+            self::STATUS_CONDITIONED => __('messages.conditioned'),
+            self::STATUS_PRE_AUTHORIZED => __('messages.pre_authorized'),
+            self::STATUS_RELEASED => __('messages.released'),
+            self::STATUS_ACTIVE => __('messages.active'),
+            self::STATUS_PAID_OFF => __('messages.paid_off'),
+            self::STATUS_DEFAULTED => __('messages.defaulted'),
+            self::STATUS_CANCELLED => __('messages.cancelled'),
             default => 'Unknown',
         };
     }

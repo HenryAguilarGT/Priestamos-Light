@@ -60,13 +60,16 @@ return [
     'customer_created_successfully' => 'Cliente creado exitosamente',
     'customer_updated_successfully' => 'Cliente actualizado exitosamente',
     'active_customer' => 'Cliente Activo',
+    'update_customer' => 'Actualizar Cliente',
     'no_loans_yet' => 'Aún no hay préstamos',
     'customer_no_loan_history' => 'Este cliente no tiene historial de préstamos',
+    'customer_info' => 'Información del Cliente',
     
     // Loan Management
     'loan_management' => 'Gestión de Préstamos',
     'create_loan' => 'Crear Préstamo',
     'create_new_loan' => 'Crear Nuevo Préstamo',
+    'create_loan_description' => 'Crear un préstamo con los siguientes datos',
     'edit_loan' => 'Editar Préstamo',
     'loan_details' => 'Detalles del Préstamo',
     'loan_terms' => 'Términos del Préstamo',
@@ -167,6 +170,7 @@ return [
     'cash' => 'Efectivo',
     'bank_transfer' => 'Transferencia Bancaria',
     'check' => 'Cheque',
+    'method' => 'Método de Desembolso',
     
     // Reports
     'reports_dashboard' => 'Panel de Reportes',

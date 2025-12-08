@@ -28,10 +28,10 @@ class UserManagementController extends Controller
     public function create()
     {
         $roles = [
-            User::ROLE_SUPER_ADMIN => 'Super Admin',
-            User::ROLE_ADMIN => 'Admin',
-            User::ROLE_LOAN_OFFICER => 'Loan Officer',
-            User::ROLE_LOAN_OFFICIAL => 'Loan Official',
+            User::ROLE_SUPER_ADMIN => __('messages.super_admin'),
+            User::ROLE_ADMIN => __('messages.admin'),
+            User::ROLE_LOAN_OFFICER => __('messages.loan_officer'),
+            User::ROLE_LOAN_OFFICIAL => __('messages.loan_official'),
         ];
 
         return view('admin.users.create', compact('roles'));
@@ -78,10 +78,10 @@ class UserManagementController extends Controller
     public function edit(User $user)
     {
         $roles = [
-            User::ROLE_SUPER_ADMIN => 'Super Admin',
-            User::ROLE_ADMIN => 'Admin',
-            User::ROLE_LOAN_OFFICER => 'Loan Officer',
-            User::ROLE_LOAN_OFFICIAL => 'Loan Official',
+            User::ROLE_SUPER_ADMIN => __('messages.super_admin'),
+            User::ROLE_ADMIN => __('messages.admin'),
+            User::ROLE_LOAN_OFFICER => __('messages.loan_officer'),
+            User::ROLE_LOAN_OFFICIAL => __('messages.loan_official'),
         ];
 
         return view('admin.users.edit', compact('user', 'roles'));
