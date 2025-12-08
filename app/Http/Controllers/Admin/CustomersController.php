@@ -48,7 +48,7 @@ class CustomersController extends Controller
         ]));
 
         return redirect()->route('admin.customers.index')
-            ->with('success', 'Customer created successfully!');
+            ->with('success', __('messages.customer_created_successfully'));
     }
 
     public function show(Customer $customer)
@@ -82,7 +82,7 @@ class CustomersController extends Controller
         $customer->update($validated);
 
         return redirect()->route('admin.customers.index')
-            ->with('success', 'Customer updated successfully!');
+            ->with('success', __('messages.customer_updated_successfully'));
     }
 
     public function destroy(Customer $customer)
@@ -90,12 +90,12 @@ class CustomersController extends Controller
         // Check if customer has active loans
         if ($customer->loans()->whereIn('status', ['pending', 'approved', 'active'])->exists()) {
             return redirect()->route('admin.customers.index')
-                ->with('error', 'Cannot delete customer with active loans!');
+                ->with('error', 'No se puede eliminar un cliente con préstamos activos!');
         }
 
         $customer->delete();
 
         return redirect()->route('admin.customers.index')
-            ->with('success', 'Customer deleted successfully!');
+            ->with('success', 'Cliente eliminado exitosamente!');
     }
 }

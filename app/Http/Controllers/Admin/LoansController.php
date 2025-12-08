@@ -79,7 +79,7 @@ class LoansController extends Controller
         ]));
 
         return redirect()->route('admin.loans.show', $loan)
-            ->with('success', 'Loan created successfully!');
+            ->with('success', __('messages.loan_created_successfully'));
     }
 
     public function show(Loan $loan)
@@ -98,7 +98,7 @@ class LoansController extends Controller
         // Can only edit pending loans
         if (!$loan->isPending()) {
             return redirect()->route('admin.loans.show', $loan)
-                ->with('error', 'Cannot edit loan after approval decision.');
+                ->with('error', 'No se puede editar préstamo después de decisión de aprobación.');
         }
 
         $customers = Customer::active()->orderBy('first_name')->get();
@@ -124,7 +124,7 @@ class LoansController extends Controller
         $loan->update($validated);
 
         return redirect()->route('admin.loans.show', $loan)
-            ->with('success', 'Loan updated successfully!');
+            ->with('success', __('messages.loan_updated_successfully'));
     }
 
     public function approve(Request $request, Loan $loan)
@@ -141,7 +141,7 @@ class LoansController extends Controller
         ]);
 
         return redirect()->route('admin.loans.show', $loan)
-            ->with('success', 'Loan approved successfully!');
+            ->with('success', __('messages.loan_approved_successfully'));
     }
 
     public function reject(Request $request, Loan $loan)
@@ -162,7 +162,7 @@ class LoansController extends Controller
         ]);
 
         return redirect()->route('admin.loans.show', $loan)
-            ->with('success', 'Loan rejected.');
+            ->with('success', __('messages.loan_rejected'));
     }
 
     public function condition(Request $request, Loan $loan)
@@ -195,7 +195,7 @@ class LoansController extends Controller
         ]);
 
         return redirect()->route('admin.loans.show', $loan)
-            ->with('success', 'Loan conditioned successfully!');
+            ->with('success', 'Préstamo condicionado exitosamente!');
     }
 
     public function release(Request $request, Loan $loan)
@@ -220,7 +220,7 @@ class LoansController extends Controller
         $this->paymentScheduleService->generateSchedule($loan);
 
         return redirect()->route('admin.loans.show', $loan)
-            ->with('success', 'Loan released successfully! Payment schedule generated.');
+            ->with('success', 'Préstamo liberado exitosamente! Calendario de pagos generado.');
     }
 
     public function destroy(Loan $loan)
@@ -228,12 +228,12 @@ class LoansController extends Controller
         // Can only delete pending loans
         if (!$loan->isPending()) {
             return redirect()->route('admin.loans.index')
-                ->with('error', 'Cannot delete loan after approval decision.');
+                ->with('error', 'No se puede eliminar préstamo después de decisión de aprobación.');
         }
 
         $loan->delete();
 
         return redirect()->route('admin.loans.index')
-            ->with('success', 'Loan deleted successfully!');
+            ->with('success', 'Préstamo eliminado exitosamente!');
     }
 }
