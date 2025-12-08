@@ -21,7 +21,7 @@
     </div>
     <div class="card" style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.overdue_amount') }}</h3>
-        <p style="font-size: 2rem; font-weight: 700;">${{ number_format($stats['total_overdue_amount'], 2) }}</p>
+        <p style="font-size: 2rem; font-weight: 700;">{{ currency($stats['total_overdue_amount']) }}</p>
     </div>
 </div>
 
@@ -76,7 +76,7 @@
                     <td>
                         <span style="font-weight: 600; color: #dc2626;">{{ $payment->daysOverdue() }} días</span>
                     </td>
-                    <td style="font-weight: 600;">${{ number_format($payment->amount_due, 2) }}</td>
+                    <td style="font-weight: 600;">{{ currency($payment->amount_due) }}</td>
                     <td>
                         <span class="badge {{ $payment->status_badge_class }}">{{ ucfirst(__('messages.' . $payment->status)) }}</span>
                     </td>
@@ -109,3 +109,4 @@
     @endif
 </div>
 @endsection
+

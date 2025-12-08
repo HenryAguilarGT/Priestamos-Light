@@ -14,11 +14,11 @@
     </div>
     <div class="card" style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.amount') }}</h3>
-        <p style="font-size: 2rem; font-weight: 700;">${{ number_format($summary['total_amount'], 2) }}</p>
+        <p style="font-size: 2rem; font-weight: 700;">{{ currency($summary['total_amount']) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.unpaid_balance') }}</h3>
-        <p style="font-size: 2rem; font-weight: 700;">${{ number_format($summary['total_unpaid'], 2) }}</p>
+        <p style="font-size: 2rem; font-weight: 700;">{{ currency($summary['total_unpaid']) }}</p>
     </div>
 </div>
 
@@ -83,7 +83,7 @@
                     <td>#{{ $payment->payment_number }}</td>
                     <td>{{ $payment->due_date->translatedFormat('d M Y') }}</td>
                     <td style="font-weight: 700; color: #dc2626;">{{ $payment->daysOverdue() }} {{ __('messages.days_overdue') }}</td>
-                    <td style="font-weight: 600;">${{ number_format($payment->amount_due, 2) }}</td>
+                    <td style="font-weight: 600;">{{ currency($payment->amount_due) }}</td>
                     <td><span class="badge {{ $payment->status_badge_class }}">{{ __('messages.' . $payment->status) }}</span></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
@@ -113,3 +113,4 @@
     @endif
 </div>
 @endsection
+

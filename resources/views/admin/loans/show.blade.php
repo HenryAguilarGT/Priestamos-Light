@@ -32,9 +32,9 @@
         </div>
         <div style="text-align: right;">
             <div style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.requested_amount') }}</div>
-            <div style="font-size: 1.5rem; font-weight: 700;">${{ number_format($loan->requested_amount, 2) }}</div>
+            <div style="font-size: 1.5rem; font-weight: 700;">{{ currency($loan->requested_amount) }}</div>
             @if($loan->approved_amount)
-                <div style="font-size: 0.875rem; opacity: 0.9; margin-top: 0.25rem;">{{ __('messages.approved_amount') }}: ${{ number_format($loan->approved_amount, 2) }}</div>
+                <div style="font-size: 0.875rem; opacity: 0.9; margin-top: 0.25rem;">{{ __('messages.approved_amount') }}: {{ currency($loan->approved_amount) }}</div>
             @endif
         </div>
     </div>
@@ -92,7 +92,7 @@
     <h2 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem;">{{ __('messages.loan_conditions') }}</h2>
     @foreach($loan->conditions as $condition)
         <div style="padding: 1rem; background: #fef3c7; border-left: 4px solid #f59e0b; margin-bottom: 1rem;">
-            <div style="font-weight: 600; margin-bottom: 0.5rem;">{{ __('messages.conditioned_amount') }}: ${{ number_format($condition->conditioned_amount, 2) }}</div>
+            <div style="font-weight: 600; margin-bottom: 0.5rem;">{{ __('messages.conditioned_amount') }}: {{ currency($condition->conditioned_amount) }}</div>
             <div style="margin-bottom: 0.5rem;"><strong>{{ __('messages.reason') }}:</strong> {{ $condition->reason }}</div>
             @if($condition->requirements)
                 <div><strong>{{ __('messages.requirements') }}:</strong> {{ $condition->requirements }}</div>
@@ -128,7 +128,7 @@
         </div>
         <div>
             <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.25rem;">{{ __('messages.amount') }}</div>
-            <div style="font-weight: 600;">${{ number_format($loan->disbursement_amount, 2) }}</div>
+            <div style="font-weight: 600;">{{ currency($loan->disbursement_amount) }}</div>
         </div>
     </div>
 </div>
@@ -155,9 +155,9 @@
                 <tr>
                     <td>{{ $payment->payment_number }}</td>
                     <td>{{ $payment->due_date->translatedFormat('d M Y') }}</td>
-                    <td>${{ number_format($payment->amount_due, 2) }}</td>
-                    <td>${{ number_format($payment->principal_amount, 2) }}</td>
-                    <td>${{ number_format($payment->interest_amount, 2) }}</td>
+                    <td>{{ currency($payment->amount_due) }}</td>
+                    <td>{{ currency($payment->principal_amount) }}</td>
+                    <td>{{ currency($payment->interest_amount) }}</td>
                     <td><span class="badge {{ $payment->status_badge_class }}">{{ __('messages.' . $payment->status) }}</span></td>
                 </tr>
                 @endforeach
@@ -265,3 +265,4 @@ function hideReleaseModal() {
 }
 </script>
 @endsection
+

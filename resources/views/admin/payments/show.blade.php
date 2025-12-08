@@ -13,15 +13,15 @@
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
     <div class="card">
         <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.5rem;">{{ __('messages.total_due') }}</div>
-        <div style="font-size: 1.5rem; font-weight: 700;">${{ number_format($summary['total_due'], 2) }}</div>
+        <div style="font-size: 1.5rem; font-weight: 700;">{{ currency($summary['total_due']) }}</div>
     </div>
     <div class="card">
         <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.5rem;">{{ __('messages.total_paid') }}</div>
-        <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;">${{ number_format($summary['total_paid'], 2) }}</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;">{{ currency($summary['total_paid']) }}</div>
     </div>
     <div class="card">
         <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.5rem;">{{ __('messages.outstanding') }}</div>
-        <div style="font-size: 1.5rem; font-weight: 700; color: #ef4444;">${{ number_format($summary['outstanding'], 2) }}</div>
+        <div style="font-size: 1.5rem; font-weight: 700; color: #ef4444;">{{ currency($summary['outstanding']) }}</div>
     </div>
     <div class="card">
         <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.5rem;">{{ __('messages.next_payment') }}</div>
@@ -58,11 +58,11 @@
                 <tr style="{{ in_array($payment->status, ['late', 'missed']) ? 'background: #fef2f2;' : '' }}">
                     <td style="font-weight: 600;">{{ $payment->payment_number }}</td>
                     <td>{{ $payment->due_date->translatedFormat('d M Y') }}</td>
-                    <td>${{ number_format($payment->amount_due, 2) }}</td>
-                    <td>${{ number_format($payment->principal_amount, 2) }}</td>
-                    <td>${{ number_format($payment->interest_amount, 2) }}</td>
-                    <td style="color: #10b981; font-weight: 600;">${{ number_format($payment->paid_amount, 2) }}</td>
-                    <td>${{ number_format($payment->amount_due - $payment->paid_amount, 2) }}</td>
+                    <td>{{ currency($payment->amount_due) }}</td>
+                    <td>{{ currency($payment->principal_amount) }}</td>
+                    <td>{{ currency($payment->interest_amount) }}</td>
+                    <td style="color: #10b981; font-weight: 600;">{{ currency($payment->paid_amount) }}</td>
+                    <td>{{ currency($payment->amount_due - $payment->paid_amount) }}</td>
                     <td>
                         <span class="badge {{ $payment->status_badge_class }}">{{ __('messages.' . $payment->status) }}</span>
                         @if($payment->daysOverdue() > 0 && $payment->status !== 'paid')
@@ -93,7 +93,7 @@
         <form id="paymentForm" method="POST">
             @csrf
             <div class="form-group">
-                <label class="form-label">{{ __('messages.amount') }} ($)</label>
+                <label class="form-label">{{ __('messages.amount') }}</label>
                 <input type="number" name="amount" id="paymentAmount" class="form-input" step="0.01" required>
             </div>
             <div class="form-group">
@@ -125,3 +125,4 @@ function hidePaymentModal() {
 }
 </script>
 @endsection
+

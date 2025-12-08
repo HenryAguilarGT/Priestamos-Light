@@ -92,7 +92,7 @@
                     @foreach($customer->loans as $loan)
                     <tr>
                         <td style="font-weight: 600;">{{ $loan->loan_number }}</td>
-                        <td>${{ number_format($loan->requested_amount, 2) }}</td>
+                        <td>{{ currency($loan->requested_amount) }}</td>
                         <td><span class="badge {{ $loan->status_badge_class }}">{{ $loan->status_name }}</span></td>
                         <td style="color: #6b7280; font-size: 0.875rem;">{{ $loan->created_at->translatedFormat('d M Y') }}</td>
                         <td style="text-align: right;">
@@ -111,3 +111,4 @@
     @endif
 </div>
 @endsection
+

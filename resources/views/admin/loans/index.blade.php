@@ -86,9 +86,9 @@
                         </a>
                     </td>
                     <td>
-                        <div>${{ number_format($loan->requested_amount, 2) }}</div>
+                        <div>{{ currency($loan->requested_amount) }}</div>
                         @if($loan->approved_amount && $loan->approved_amount != $loan->requested_amount)
-                            <div style="font-size: 0.875rem; color: #10b981;">{{ __('messages.approved') }}: ${{ number_format($loan->approved_amount, 2) }}</div>
+                            <div style="font-size: 0.875rem; color: #10b981;">{{ __('messages.approved') }}: {{ currency($loan->approved_amount) }}</div>
                         @endif
                     </td>
                     <td>{{ $loan->term_months }}m / {{ ucfirst(__('messages.' . $loan->payment_frequency)) }}</td>
@@ -122,3 +122,4 @@
     @endif
 </div>
 @endsection
+

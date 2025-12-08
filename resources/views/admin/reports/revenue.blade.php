@@ -25,15 +25,15 @@
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
     <div class="card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.total_collected') }}</h3>
-        <p style="font-size: 2rem; font-weight: 700;">${{ number_format($stats['total_collected'], 2) }}</p>
+        <p style="font-size: 2rem; font-weight: 700;">{{ currency($stats['total_collected']) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.interest_income') }}</h3>
-        <p style="font-size: 2rem; font-weight: 700;">${{ number_format($stats['total_interest'], 2) }}</p>
+        <p style="font-size: 2rem; font-weight: 700;">{{ currency($stats['total_interest']) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.principal_collected') }}</h3>
-        <p style="font-size: 2rem; font-weight: 700;">${{ number_format($stats['total_principal'], 2) }}</p>
+        <p style="font-size: 2rem; font-weight: 700;">{{ currency($stats['total_principal']) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.payments_count') }}</h3>
@@ -57,14 +57,14 @@
                 @foreach($dailyCollections as $day)
                 <tr>
                     <td>{{ \Carbon\Carbon::parse($day->date)->translatedFormat('d M Y') }}</td>
-                    <td style="font-weight: 600; color: #10b981;">${{ number_format($day->total, 2) }}</td>
+                    <td style="font-weight: 600; color: #10b981;">{{ currency($day->total) }}</td>
                 </tr>
                 @endforeach
             </tbody>
             <tfoot>
                 <tr style="font-weight: 700; background: #f9fafb;">
                     <td>{{ __('messages.total') }}</td>
-                    <td style="color: #10b981;">${{ number_format($dailyCollections->sum('total'), 2) }}</td>
+                    <td style="color: #10b981;">{{ currency($dailyCollections->sum('total')) }}</td>
                 </tr>
             </tfoot>
         </table>
@@ -76,3 +76,4 @@
 </div>
 @endif
 @endsection
+

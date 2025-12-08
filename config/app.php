@@ -123,4 +123,20 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Currency Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configure the currency symbol, position, and decimal places used
+    | throughout the application for displaying monetary values.
+    |
+    */
+
+    'currency' => [
+        'symbol' => env('CURRENCY_SYMBOL', 'Q'),
+        'position' => env('CURRENCY_POSITION', 'before'), // 'before' or 'after'
+        'decimals' => env('CURRENCY_DECIMALS', 2),
+    ],
+
 ];

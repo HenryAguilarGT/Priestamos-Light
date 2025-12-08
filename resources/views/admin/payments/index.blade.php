@@ -25,7 +25,7 @@
     </div>
     <div class="card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.collected_today') }}</h3>
-        <p style="font-size: 2rem; font-weight: 700;">${{ number_format($stats['collected_today'], 2) }}</p>
+        <p style="font-size: 2rem; font-weight: 700;">{{ currency($stats['collected_today']) }}</p>
     </div>
 </div>
 
@@ -73,9 +73,9 @@
                 <tr style="{{ $loan->hasLatePayments() ? 'background: #fef2f2;' : '' }}">
                     <td style="font-weight: 600;">{{ $loan->loan_number }}</td>
                     <td>{{ $loan->customer->full_name }}</td>
-                    <td>${{ number_format($loan->paymentSchedules->sum('amount_due'), 2) }}</td>
-                    <td style="color: #10b981; font-weight: 600;">${{ number_format($loan->totalPaid(), 2) }}</td>
-                    <td style="font-weight: 600;">${{ number_format($loan->totalOutstanding(), 2) }}</td>
+                    <td>{{ currency($loan->paymentSchedules->sum('amount_due')) }}</td>
+                    <td style="color: #10b981; font-weight: 600;">{{ currency($loan->totalPaid()) }}</td>
+                    <td style="font-weight: 600;">{{ currency($loan->totalOutstanding()) }}</td>
                     <td>
                         @if($next = $loan->nextPaymentDue())
                             {{ $next->due_date->format('M d') }}
@@ -108,3 +108,4 @@
     @endif
 </div>
 @endsection
+

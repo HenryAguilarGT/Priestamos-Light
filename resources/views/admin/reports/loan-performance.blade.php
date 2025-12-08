@@ -10,15 +10,15 @@
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
     <div class="card" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.total_disbursed') }}</h3>
-        <p style="font-size: 1.75rem; font-weight: 700;">${{ number_format($stats['total_disbursed'], 2) }}</p>
+        <p style="font-size: 1.75rem; font-weight: 700;">{{ currency($stats['total_disbursed']) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.total_collected') }}</h3>
-        <p style="font-size: 1.75rem; font-weight: 700;">${{ number_format($stats['total_collected'], 2) }}</p>
+        <p style="font-size: 1.75rem; font-weight: 700;">{{ currency($stats['total_collected']) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.outstanding') }}</h3>
-        <p style="font-size: 1.75rem; font-weight: 700;">${{ number_format($stats['outstanding_balance'], 2) }}</p>
+        <p style="font-size: 1.75rem; font-weight: 700;">{{ currency($stats['outstanding_balance']) }}</p>
     </div>
 </div>
 
@@ -81,3 +81,4 @@
     </div>
 </div>
 @endsection
+
