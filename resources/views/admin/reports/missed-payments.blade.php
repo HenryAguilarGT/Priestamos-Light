@@ -2,22 +2,22 @@
 
 @section('content')
 <div class="page-header">
-    <h1>⚠️ Missed & Late Payments Report</h1>
-    <p>Track overdue payments and delinquent accounts</p>
+    <h1>⚠️ {{ __('messages.missed_payments_report') }}</h1>
+    <p>{{ __('messages.track_overdue_payments') }}</p>
 </div>
 
 <!-- Summary Cards -->
 <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
     <div class="card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white;">
-        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Total Overdue</h3>
+        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.total_overdue') }}</h3>
         <p style="font-size: 2rem; font-weight: 700;">{{ $summary['total_count'] }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color: white;">
-        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Total Amount</h3>
+        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.amount') }}</h3>
         <p style="font-size: 2rem; font-weight: 700;">${{ number_format($summary['total_amount'], 2) }}</p>
     </div>
     <div class="card" style="background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%); color: white;">
-        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Unpaid Balance</h3>
+        <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.unpaid_balance') }}</h3>
         <p style="font-size: 2rem; font-weight: 700;">${{ number_format($summary['total_unpaid'], 2) }}</p>
     </div>
 </div>
@@ -26,24 +26,24 @@
 <div class="card" style="margin-bottom: 1.5rem;">
     <form method="GET" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
         <div style="width: 150px;">
-            <label class="form-label">From Date</label>
+            <label class="form-label">{{ __('messages.from_date') }}</label>
             <input type="date" name="from_date" class="form-input" value="{{ request('from_date') }}">
         </div>
         <div style="width: 150px;">
-            <label class="form-label">To Date</label>
+            <label class="form-label">{{ __('messages.to_date') }}</label>
             <input type="date" name="to_date" class="form-input" value="{{ request('to_date') }}">
         </div>
         <div style="width: 150px;">
-            <label class="form-label">Status</label>
+            <label class="form-label">{{ __('messages.status') }}</label>
             <select name="status" class="form-select">
-                <option value="">All</option>
-                <option value="late" {{ request('status') == 'late' ? 'selected' : '' }}>Late</option>
-                <option value="missed" {{ request('status') == 'missed' ? 'selected' : '' }}>Missed</option>
+                <option value="">{{ __('messages.all_overdue') }}</option>
+                <option value="late" {{ request('status') == 'late' ? 'selected' : '' }}>{{ __('messages.late_only') }}</option>
+                <option value="missed" {{ request('status') == 'missed' ? 'selected' : '' }}>{{ __('messages.missed_only') }}</option>
             </select>
         </div>
-        <button type="submit" class="btn btn-primary">Filter</button>
+        <button type="submit" class="btn btn-primary">{{ __('messages.filter') }}</button>
         @if(request()->hasAny(['from_date', 'to_date', 'status']))
-            <a href="{{ route('admin.reports.missed') }}" class="btn" style="background: #e5e7eb; color: #374151;">Clear</a>
+            <a href="{{ route('admin.reports.missed') }}" class="btn" style="background: #e5e7eb; color: #374151;">{{ __('messages.clear') }}</a>
         @endif
     </form>
 </div>
@@ -54,15 +54,15 @@
         <table>
             <thead>
                 <tr>
-                    <th>Customer</th>
-                    <th>Contact</th>
-                    <th>Loan #</th>
-                    <th>Payment #</th>
-                    <th>Due Date</th>
-                    <th>Days Overdue</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                    <th style="text-align: right;">Actions</th>
+                    <th>{{ __('messages.customer') }}</th>
+                    <th>{{ __('messages.contact') }}</th>
+                    <th>{{ __('messages.loan_number') }}</th>
+                    <th>{{ __('messages.payment_number') }}</th>
+                    <th>{{ __('messages.due_date') }}</th>
+                    <th>{{ __('messages.days_overdue') }}</th>
+                    <th>{{ __('messages.amount') }}</th>
+                    <th>{{ __('messages.status') }}</th>
+                    <th style="text-align: right;">{{ __('messages.actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -81,14 +81,14 @@
                         </a>
                     </td>
                     <td>#{{ $payment->payment_number }}</td>
-                    <td>{{ $payment->due_date->format('M d, Y') }}</td>
-                    <td style="font-weight: 700; color: #dc2626;">{{ $payment->daysOverdue() }} days</td>
+                    <td>{{ $payment->due_date->translatedFormat('d M Y') }}</td>
+                    <td style="font-weight: 700; color: #dc2626;">{{ $payment->daysOverdue() }} {{ __('messages.days_overdue') }}</td>
                     <td style="font-weight: 600;">${{ number_format($payment->amount_due, 2) }}</td>
-                    <td><span class="badge {{ $payment->status_badge_class }}">{{ ucfirst($payment->status) }}</span></td>
+                    <td><span class="badge {{ $payment->status_badge_class }}">{{ __('messages.' . $payment->status) }}</span></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                            <a href="{{ route('admin.payments.show', $payment->loan) }}" class="btn btn-sm btn-primary">Record Payment</a>
-                            <a href="tel:{{ $payment->loan->customer->phone }}" class="btn btn-sm" style="background: #10b981; color: white;">Call</a>
+                            <a href="{{ route('admin.payments.show', $payment->loan) }}" class="btn btn-sm btn-primary">{{ __('messages.record_payment') }}</a>
+                            <a href="tel:{{ $payment->loan->customer->phone }}" class="btn btn-sm" style="background: #10b981; color: white;">{{ __('messages.call') }}</a>
                         </div>
                     </td>
                 </tr>
@@ -98,7 +98,7 @@
                         <svg style="width: 48px; height: 48px; margin: 0 auto 1rem; opacity: 0.3; color: #10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        <p style="font-weight: 500;">No late payments found! 🎉</p>
+                        <p style="font-weight: 500;">{{ __('messages.no_late_payments_found') }}</p>
                     </td>
                 </tr>
                 @endforelse
