@@ -100,6 +100,7 @@ return [
     'approve_loan' => 'Aprobar Préstamo',
     'reject_loan' => 'Rechazar Préstamo',
     'condition_loan' => 'Condicionar Préstamo',
+    'conditioned_amount' => 'Monto Condicionado',
     'created_by' => 'Creado por',
     'additional_information' => 'Información adicional (opcional)',
     'approve' => 'Aprobar',
