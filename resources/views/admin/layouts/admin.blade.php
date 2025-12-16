@@ -334,7 +334,7 @@
             display: none;
             position: fixed;
             top: 1rem;
-            left: 1rem;
+            right: 1rem; /* Changed from left to right */
             z-index: 1001;
             background: var(--gray-900);
             color: white;
@@ -367,7 +367,7 @@
         }
 
         /* Responsive Styles */
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             .mobile-menu-btn {
                 display: flex;
             }
@@ -385,7 +385,7 @@
             .main-content {
                 margin-left: 0;
                 padding: 1rem;
-                padding-top: 4rem;
+                padding-top: 4rem; /* Reverted to original */
             }
 
             .page-header h1 {
@@ -406,10 +406,43 @@
                 margin-bottom: 1rem;
             }
 
-            /* Stack buttons vertically */
-            .btn {
+            /* Fix page headers - stack vertically */
+            .page-header {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 1rem;
+            }
+
+            .page-header > div {
                 width: 100%;
-                justify-content: center;
+            }
+
+            /* Make header buttons smaller and stack */
+            .page-header .btn {
+                width: 100%;
+                font-size: 0.875rem;
+                padding: 0.5rem 1rem;
+                gap: 0.375rem;
+            }
+
+            .page-header .btn svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            /* Stack buttons in action groups */
+            .page-header > div:last-child {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+
+            /* Don't make all buttons full width, only in mobile headers */
+            .card .btn,
+            form .btn {
+                width: auto;
+                min-width: auto;
             }
         }
 
