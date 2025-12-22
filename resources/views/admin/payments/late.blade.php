@@ -83,7 +83,7 @@
                     <td>
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
                             <a href="{{ route('admin.payments.show', $payment->loan) }}" class="btn btn-sm btn-primary">{{ __('messages.record_payment') }}</a>
-                            <a href="tel:{{ $payment->loan->customer->phone }}" class="btn btn-sm" style="background: #10b981; color: white;">{{ __('messages') }}</a>
+                            <a href="tel:{{ $payment->loan->customer->phone }}" class="btn btn-sm" style="background: #10b981; color: white;">{{ __('messages.call') }}</a>
                         </div>
                     </td>
                 </tr>
