@@ -88,7 +88,7 @@ class PaymentsController extends Controller
             $validated['payment_method']
         );
 
-        return redirect()->back()->with('success', 'Payment recorded successfully!');
+        return redirect()->back()->with('success', __('messages.payment_recorded_successfully'));
     }
 
     /**
