@@ -56,7 +56,7 @@ class CustomersController extends Controller
     public function show(Customer $customer)
     {
         $customer->load(['loans.paymentSchedules', 'creator']);
-        return view('admin.customers.show', compact('customer'));
+        return view($this->viewPath('admin.customers', 'show'), compact('customer'));
     }
 
     public function edit(Customer $customer)
