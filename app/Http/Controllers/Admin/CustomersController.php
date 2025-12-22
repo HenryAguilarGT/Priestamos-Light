@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\DeviceDetection;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 
 class CustomersController extends Controller
 {
+    use DeviceDetection;
     public function index(Request $request)
     {
         $query = Customer::with('creator')->latest();
@@ -19,7 +21,7 @@ class CustomersController extends Controller
 
         $customers = $query->paginate(20);
 
-        return view('admin.customers.index', compact('customers'));
+        return view($this->viewPath('admin.customers', 'index'), compact('customers'));
     }
 
     public function create()
