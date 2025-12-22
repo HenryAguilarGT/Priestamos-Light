@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\DeviceDetection;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -10,6 +11,7 @@ use Illuminate\Validation\Rules;
 
 class UserManagementController extends Controller
 {
+    use DeviceDetection;
     /**
      * Display a listing of users.
      */
@@ -19,7 +21,7 @@ class UserManagementController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        return view('admin.users.index', compact('users'));
+        return view($this->viewPath('admin.users', 'index'), compact('users'));
     }
 
     /**
