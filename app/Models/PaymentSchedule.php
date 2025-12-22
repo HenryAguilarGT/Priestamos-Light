@@ -95,6 +95,36 @@ class PaymentSchedule extends Model
     }
 
     /**
+     * Scope: Get all overdue payments (past due date and not paid)
+     */
+    public function scopeOverdue($query)
+    {
+        return $query->whereNotIn('status', [self::STATUS_PAID])
+            ->where('due_date', '<', now());
+    }
+
+    /**
+     * Scope: Get late payments (1-15 days overdue)
+     */
+    public function scopeLate($query)
+    {
+        $fifteenDaysAgo = now()->subDays(15);
+        return $query->overdue()
+            ->where('due_date', '>=', $fifteenDaysAgo);
+    }
+
+    /**
+     * Scope: Get missed payments (>15 days overdue)
+     */
+    public function scopeMissed($query)
+    {
+        $fifteenDaysAgo = now()->subDays(15);
+        return $query->overdue()
+            ->where('due_date', '<', $fifteenDaysAgo);
+    }
+
+
+    /**
      * Record a payment
      */
     public function recordPayment(float $amount): void

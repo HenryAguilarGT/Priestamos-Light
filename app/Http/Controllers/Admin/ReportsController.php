@@ -21,10 +21,7 @@ class ReportsController extends Controller
             'total_collected' => PaymentSchedule::sum('paid_amount'),
             'active_loans' => Loan::where('status', Loan::STATUS_ACTIVE)->count(),
             'defaulted_loans' => Loan::where('status', Loan::STATUS_DEFAULTED)->count(),
-            'late_payments' => PaymentSchedule::whereIn('status', [
-                PaymentSchedule::STATUS_LATE,
-                PaymentSchedule::STATUS_MISSED
-            ])->count(),
+            'late_payments' => PaymentSchedule::overdue()->count(),
         ];
 
         return view('admin.reports.index', compact('stats'));
@@ -36,7 +33,7 @@ class ReportsController extends Controller
     public function missedPayments(Request $request)
     {
         $query = PaymentSchedule::with(['loan.customer'])
-            ->whereIn('status', [PaymentSchedule::STATUS_LATE, PaymentSchedule::STATUS_MISSED])
+            ->overdue()
             ->orderBy('due_date');
 
         // Date range filter
@@ -54,17 +51,11 @@ class ReportsController extends Controller
 
         $payments = $query->paginate(50);
 
-        // Summary stats
+        // Summary stats (using dynamic overdue detection)
         $summary = [
             'total_count' => $payments->total(),
-            'total_amount' => PaymentSchedule::whereIn('status', [
-                PaymentSchedule::STATUS_LATE,
-                PaymentSchedule::STATUS_MISSED
-            ])->sum('amount_due'),
-            'total_unpaid' => PaymentSchedule::whereIn('status', [
-                PaymentSchedule::STATUS_LATE,
-                PaymentSchedule::STATUS_MISSED
-            ])->get()->sum(function ($p) {
+            'total_amount' => PaymentSchedule::overdue()->sum('amount_due'),
+            'total_unpaid' => PaymentSchedule::overdue()->get()->sum(function ($p) {
                 return $p->amount_due - $p->paid_amount;
             }),
         ];

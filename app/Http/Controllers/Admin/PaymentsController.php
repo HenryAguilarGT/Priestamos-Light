@@ -44,11 +44,11 @@ class PaymentsController extends Controller
 
         $loans = $query->paginate(20);
 
-        // Stats
+        // Stats (using dynamic overdue detection)
         $stats = [
             'total_active' => Loan::whereIn('status', [Loan::STATUS_ACTIVE, Loan::STATUS_RELEASED])->count(),
-            'late_payments' => PaymentSchedule::where('status', PaymentSchedule::STATUS_LATE)->count(),
-            'missed_payments' => PaymentSchedule::where('status', PaymentSchedule::STATUS_MISSED)->count(),
+            'late_payments' => PaymentSchedule::late()->count(),
+            'missed_payments' => PaymentSchedule::missed()->count(),
             'collected_today' => PaymentSchedule::where('paid_date', today())->sum('paid_amount'),
         ];
 
@@ -97,7 +97,7 @@ class PaymentsController extends Controller
     public function latePayments(Request $request)
     {
         $query = PaymentSchedule::with(['loan.customer'])
-            ->whereIn('status', [PaymentSchedule::STATUS_LATE, PaymentSchedule::STATUS_MISSED])
+            ->overdue()
             ->orderBy('due_date');
 
         // Filter by status
@@ -107,14 +107,11 @@ class PaymentsController extends Controller
 
         $latePayments = $query->paginate(50);
 
-        // Stats
+        // Stats (using dynamic overdue detection)
         $stats = [
-            'total_late' => PaymentSchedule::where('status', PaymentSchedule::STATUS_LATE)->count(),
-            'total_missed' => PaymentSchedule::where('status', PaymentSchedule::STATUS_MISSED)->count(),
-            'total_overdue_amount' => PaymentSchedule::whereIn('status', [
-                PaymentSchedule::STATUS_LATE,
-                PaymentSchedule::STATUS_MISSED
-            ])->sum('amount_due'),
+            'total_late' => PaymentSchedule::late()->count(),
+            'total_missed' => PaymentSchedule::missed()->count(),
+            'total_overdue_amount' => PaymentSchedule::overdue()->sum('amount_due'),
         ];
 
         return view('admin.payments.late', compact('latePayments', 'stats'));
