@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\DeviceDetection;
 use App\Models\Customer;
 use App\Models\Loan;
 use App\Models\LoanCondition;
@@ -11,6 +12,8 @@ use Illuminate\Http\Request;
 
 class LoansController extends Controller
 {
+    use DeviceDetection;
+    
     protected $paymentScheduleService;
 
     public function __construct(PaymentScheduleService $paymentScheduleService)
@@ -44,7 +47,7 @@ class LoansController extends Controller
             'active' => Loan::active()->count(),
         ];
 
-        return view('admin.loans.index', compact('loans', 'stats'));
+        return view($this->viewPath('admin.loans', 'index'), compact('loans', 'stats'));
     }
 
     public function create()
@@ -86,7 +89,7 @@ class LoansController extends Controller
     {
         $loan->load(['customer', 'creator', 'approver', 'releaser', 'conditions.creator', 'paymentSchedules']);
 
-        return view('admin.loans.show', compact('loan'));
+        return view($this->viewPath('admin.loans', 'show'), compact('loan'));
     }
 
     public function edit(Loan $loan)

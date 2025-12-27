@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\DeviceDetection;
 use App\Models\Loan;
 use App\Models\PaymentSchedule;
 use App\Services\PaymentService;
@@ -10,6 +11,8 @@ use Illuminate\Http\Request;
 
 class PaymentsController extends Controller
 {
+    use DeviceDetection;
+    
     protected $paymentService;
 
     public function __construct(PaymentService $paymentService)
@@ -52,7 +55,7 @@ class PaymentsController extends Controller
             'collected_today' => PaymentSchedule::where('paid_date', today())->sum('paid_amount'),
         ];
 
-        return view('admin.payments.index', compact('loans', 'stats'));
+        return view($this->viewPath('admin.payments', 'index'), compact('loans', 'stats'));
     }
 
     /**
@@ -114,6 +117,6 @@ class PaymentsController extends Controller
             'total_overdue_amount' => PaymentSchedule::overdue()->sum('amount_due'),
         ];
 
-        return view('admin.payments.late', compact('latePayments', 'stats'));
+        return view($this->viewPath('admin.payments', 'late'), compact('latePayments', 'stats'));
     }
 }

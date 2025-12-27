@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\DeviceDetection;
 use App\Models\Loan;
 use App\Models\PaymentSchedule;
 use Illuminate\Http\Request;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 
 class ReportsController extends Controller
 {
+    use DeviceDetection;
     /**
      * Reports dashboard
      */
@@ -60,7 +62,7 @@ class ReportsController extends Controller
             }),
         ];
 
-        return view('admin.reports.missed-payments', compact('payments', 'summary'));
+        return view($this->viewPath('admin.reports', 'missed-payments'), compact('payments', 'summary'));
     }
 
     /**
@@ -121,6 +123,6 @@ class ReportsController extends Controller
             ->orderBy('date')
             ->get();
 
-        return view('admin.reports.revenue', compact('stats', 'dailyCollections', 'fromDate', 'toDate'));
+        return view($this->viewPath('admin.reports', 'revenue'), compact('stats', 'dailyCollections', 'fromDate', 'toDate'));
     }
 }

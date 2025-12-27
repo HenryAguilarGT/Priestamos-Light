@@ -52,7 +52,7 @@
     <!-- Late Payments (All roles) -->
     <div class="card" style="background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white;">
         <h3 style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">{{ __('messages.late_payments') }}</h3>
-        <p style="font-size: 2.5rem; font-weight: 700;">{{ \App\Models\PaymentSchedule::where('status', 'late')->count() }}</p>
+        <p style="font-size: 2.5rem; font-weight: 700;">{{ \App\Models\PaymentSchedule::late()->count() }}</p>
     </div>
 </div>
 
@@ -104,14 +104,26 @@
 </div>
 
 <!-- Loan Simulator Modal -->
-<div id="simulatorModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto;">
-    <div class="card" style="max-width: 900px; width: 100%; margin: auto;">
+<style>
+    #simulatorContent {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    @media (min-width: 768px) {
+        #simulatorContent {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>
+<div id="simulatorModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; align-items: center; justify-content: center; padding: 0.5rem; overflow-y: auto;">
+    <div class="card" style="max-width: 900px; width: 100%; margin: auto; max-height: 95vh; overflow-y: auto;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-            <h3 style="font-size: 1.5rem; font-weight: 700;">{{ __('messages.loan_simulator') }}</h3>
+            <h3 style="font-size: clamp(1rem, 4vw, 1.5rem); font-weight: 700;">{{ __('messages.loan_simulator') }}</h3>
             <button onclick="hideSimulatorModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #6b7280;">&times;</button>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div id="simulatorContent">
             <!-- Input Form -->
             <div>
                 <h4 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1rem; color: #374151;">{{ __('messages.loan_data') }}</h4>

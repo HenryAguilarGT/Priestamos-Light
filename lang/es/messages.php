@@ -30,6 +30,7 @@ return [
     'created' => 'Creado',
     'updated' => 'Actualizado',
     'total' => 'Total',
+    'days' => 'días',
     'logout' => 'Cerrar Sesión',
     
     // Customer Management

@@ -61,40 +61,34 @@
             </thead>
             <tbody>
                 @forelse($latePayments as $payment)
-                <tr style="{{ $payment->status === 'missed' ? 'background: #fef2f2;' : '' }}">
+                <tr style="background: {{ $payment->daysOverdue() > 15 ? '#fee2e2' : '#fef3c7' }};">
                     <td>
-                        <div style="font-weight: 600;">{{ $payment->loan->customer->full_name }}</div>
-                        <div style="font-size: 0.875rem; color: #6b7280;">{{ $payment->loan->customer->phone }}</div>
-                    </td>
-                    <td>
-                        <a href="{{ route('admin.loans.show', $payment->loan) }}" style="color: #3b82f6; text-decoration: none;">
-                            {{ $payment->loan->loan_number }}
+                        <a href="{{ route('admin.customers.show', $payment->loan->customer) }}" style="color: #3b82f6; text-decoration: none; font-weight: 600;">
+                            {{ $payment->loan->customer->full_name }}
                         </a>
                     </td>
-                    <td>#{{ $payment->payment_number }}</td>
-                    <td>{{ $payment->due_date->format('M d, Y') }}</td>
+                    <td style="font-weight: 600;">{{ $payment->loan->loan_number }}</td>
+                    <td>{{ $payment->payment_number }}</td>
+                    <td>{{ $payment->due_date->translatedFormat('d M Y') }}</td>
                     <td>
-                        <span style="font-weight: 600; color: #dc2626;">{{ $payment->daysOverdue() }} días</span>
+                        <span style="color: {{ $payment->daysOverdue() > 15 ? '#dc2626' : '#d97706' }}; font-weight: 700;">
+                            {{ $payment->daysOverdue() }} {{ __('messages.days') }}
+                        </span>
                     </td>
                     <td style="font-weight: 600;">{{ currency($payment->amount_due) }}</td>
-                    <td>
-                        <span class="badge {{ $payment->status_badge_class }}">{{ ucfirst(__('messages.' . $payment->status)) }}</span>
-                    </td>
+                    <td><span class="badge {{ $payment->status_badge_class }}">{{ __('messages.' . $payment->status) }}</span></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                            <a href="{{ route('admin.payments.show', $payment->loan) }}" class="btn btn-sm btn-primary">{{ __('messages.record_payment') }}</a>
                             <a href="tel:{{ $payment->loan->customer->phone }}" class="btn btn-sm" style="background: #10b981; color: white;">{{ __('messages.call') }}</a>
+                            <a href="{{ route('admin.payments.show', $payment->loan) }}" class="btn btn-sm btn-primary">{{ __('messages.view') }}</a>
                         </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
                     <td colspan="8" style="text-align: center; padding: 3rem; color: #9ca3af;">
-                        <svg style="width: 48px; height: 48px; margin: 0 auto 1rem; opacity: 0.3; color: #10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
                         <p style="font-weight: 500;">{{ __('messages.no_late_payments') }}</p>
-                        <p style="font-size: 0.875rem; margin-top: 0.5rem;">{{ __('messages.all_payments_on_time') }}</p>
+                        <p style="font-size: 0.875rem; margin-top: 0.5rem;">{{ __('messages.all_payments_on_track') }}</p>
                     </td>
                 </tr>
                 @endforelse
@@ -109,4 +103,3 @@
     @endif
 </div>
 @endsection
-
