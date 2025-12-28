@@ -1,0 +1,15 @@
+{
+    "Email": "Correo Electrónico",
+    "Password": "Contraseña",
+    "Remember me": "Recuérdame",
+    "Forgot your password?": "¿Olvidaste tu contraseña?",
+    "Log in": "Iniciar Sesión",
+    "Log Out": "Cerrar Sesión",
+    "Register": "Registrarse",
+    "Name": "Nombre",
+    "Confirm Password": "Confirmar Contraseña",
+    "Already registered?": "¿Ya estás registrado?",
+    "Reset Password": "Restablecer Contraseña",
+    "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.": "¿Olvidaste tu contraseña? No hay problema. Solo déjanos saber tu dirección de correo electrónico y te enviaremos un enlace para restablecer la contraseña que te permitirá elegir una nueva.",
+    "Email Password Reset Link": "Enviar Enlace de Restablecimiento"
+}
