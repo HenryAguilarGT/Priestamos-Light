@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\DeviceDetection;
 use App\Models\Lead;
 use App\Models\User;
 use Illuminate\Http\Request;
 
 class LeadsController extends Controller
 {
+    use DeviceDetection;
     /**
      * Display all leads
      */
@@ -38,7 +40,7 @@ class LeadsController extends Controller
             'total' => Lead::count(),
         ];
 
-        return view('admin.leads.index', compact('leads', 'stats'));
+        return view($this->viewPath('admin.leads', 'index'), compact('leads', 'stats'));
     }
 
     /**
@@ -49,7 +51,7 @@ class LeadsController extends Controller
         $lead->load(['assignedUser', 'customer']);
         $users = User::where('is_active', true)->get();
         
-        return view('admin.leads.show', compact('lead', 'users'));
+        return view($this->viewPath('admin.leads', 'show'), compact('lead', 'users'));
     }
 
     /**
