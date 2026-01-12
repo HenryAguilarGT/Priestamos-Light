@@ -25,5 +25,10 @@ class AppServiceProvider extends ServiceProvider
         // Set Carbon locale to Spanish
         \Carbon\Carbon::setLocale('es');
         setlocale(LC_TIME, 'es_ES.UTF-8', 'es_ES', 'Spanish_Spain', 'Spanish');
+
+        // Share company information with the admin layout
+        view()->composer('admin.layouts.admin', function ($view) {
+            $view->with('company_info', \App\Models\Company::first());
+        });
     }
 }

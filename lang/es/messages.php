@@ -282,4 +282,17 @@ return [
     'captured' => 'Capturado',
     'contacted' => 'Contactado',
     'converted_customer' => 'Cliente Convertido',
+
+    // Company Management
+    'company_settings' => 'Configuración de la Empresa',
+    'manage_company_info_help' => 'Gestiona la información de tu empresa que aparecerá en reportes y recibos.',
+    'company_name' => 'Nombre de la Empresa',
+    'company_address' => 'Dirección de la Empresa',
+    'company_phone' => 'Teléfono de la Empresa',
+    'company_email' => 'Correo de la Empresa',
+    'company_logo' => 'Logo de la Empresa',
+    'update_company' => 'Actualizar Información',
+    'company_updated_successfully' => 'Información de la empresa actualizada exitosamente',
+    'no_logo_uploaded' => 'No se ha subido ningún logo',
+    'change_logo' => 'Cambiar Logo',
 ];
