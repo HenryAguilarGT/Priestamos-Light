@@ -72,7 +72,7 @@ class PaymentsController extends Controller
             'next_payment' => $loan->nextPaymentDue(),
         ];
 
-        return view('admin.payments.show', compact('loan', 'summary'));
+        return view($this->viewPath('admin.payments', 'show'), compact('loan', 'summary'));
     }
 
     /**
