@@ -35,6 +35,18 @@ nano .env
 **Update these values in `.env`:**
 ```env
 APP_URL=http://prestamos.gtwebops.com
+
+# Localization & Translation
+APP_LOCALE=es
+APP_FALLBACK_LOCALE=en
+APP_FAKER_LOCALE=es_ES
+
+# Currency Configuration (Quetzales)
+CURRENCY_SYMBOL=Q
+CURRENCY_POSITION=before
+CURRENCY_DECIMALS=2
+
+# Database Configuration
 DB_DATABASE=gtwebops_prestamos
 DB_USERNAME=gtwebops_dbuser
 DB_PASSWORD=your_secure_password
