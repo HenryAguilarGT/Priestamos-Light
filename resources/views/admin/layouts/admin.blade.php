@@ -545,6 +545,7 @@
                         {{ __('messages.reports') }}
                     </a>
                 </li>
+                @if(auth()->user()->isSuperAdmin())
                 <li>
                     <a href="{{ route('admin.company.edit') }}" class="{{ request()->routeIs('admin.company.*') ? 'active' : '' }}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -554,6 +555,7 @@
                         {{ __('messages.company_settings') }}
                     </a>
                 </li>
+                @endif
             </ul>
 
             <div class="sidebar-user">
