@@ -294,7 +294,14 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="navbar-content">
-            <div class="logo">💰 Préstamos</div>
+            <div class="logo">
+                @php $c = \App\Models\Company::first(); @endphp
+                @if($c && $c->logo_path)
+                    <img src="{{ asset('storage/' . $c->logo_path) }}" alt="{{ $c->name }}" style="max-height: 40px; vertical-align: middle;">
+                @else
+                    💰 {{ $c->name ?? 'Préstamos' }}
+                @endif
+            </div>
             <div>
                 @if (Route::has('login'))
                     @auth

@@ -26,8 +26,8 @@ class AppServiceProvider extends ServiceProvider
         \Carbon\Carbon::setLocale('es');
         setlocale(LC_TIME, 'es_ES.UTF-8', 'es_ES', 'Spanish_Spain', 'Spanish');
 
-        // Share company information with layouts and components
-        view()->composer(['admin.layouts.admin', 'layouts.guest', 'components.application-logo'], function ($view) {
+        // Share company information globally
+        view()->composer('*', function ($view) {
             $view->with('company_info', \App\Models\Company::first());
         });
     }

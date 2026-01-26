@@ -97,8 +97,8 @@ class ReportsController extends Controller
      */
     public function revenue(Request $request)
     {
-        $fromDate = $request->input('from_date', now()->startOfMonth());
-        $toDate = $request->input('to_date', now()->endOfMonth());
+        $fromDate = $request->filled('from_date') ? \Carbon\Carbon::parse($request->from_date) : now()->startOfMonth();
+        $toDate = $request->filled('to_date') ? \Carbon\Carbon::parse($request->to_date) : now()->endOfMonth();
 
         $stats = [
             'total_interest' => PaymentSchedule::whereBetween('paid_date', [$fromDate, $toDate])
