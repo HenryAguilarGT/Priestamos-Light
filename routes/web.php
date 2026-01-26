@@ -71,4 +71,61 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 // Public API for lead capture
 Route::post('/api/leads', [\App\Http\Controllers\Admin\LeadsController::class, 'store'])->name('api.leads.store');
 
+// Temporary Production Diagnostic Route (Delete after fix)
+Route::get('/debug-storage', function () {
+    $results = [];
+    $publicStorage = public_path('storage');
+    $absoluteStorage = storage_path('app/public');
+    
+    $results['public_storage_exists'] = file_exists($publicStorage);
+    $results['public_storage_is_link'] = is_link($publicStorage);
+    $results['absolute_storage_exists'] = file_exists($absoluteStorage);
+    $results['absolute_storage_writable'] = is_writable($absoluteStorage);
+    
+    if (request()->has('fix')) {
+        try {
+            if (file_exists($publicStorage)) {
+                if (is_link($publicStorage)) {
+                    unlink($publicStorage);
+                } else {
+                    // It's a directory? Rename it to avoid data loss
+                    rename($publicStorage, $publicStorage . '_backup_' . time());
+                }
+            }
+            \Illuminate\Support\Facades\Artisan::call('storage:link');
+            return redirect('/debug-storage?fixed=1');
+        } catch (\Exception $e) {
+            return "Error fixing symlink: " . $e->getMessage();
+        }
+    }
+
+    $statusColor = $results['public_storage_is_link'] ? 'green' : 'red';
+    
+    echo "<h1>Diagnostic Info</h1>";
+    echo "<ul style='font-family: monospace; font-size: 1.2rem;'>";
+    foreach ($results as $key => $value) {
+        $valStr = $value ? 'YES' : 'NO';
+        $color = $value ? 'green' : 'red';
+        echo "<li><strong>$key:</strong> <span style='color: $color'>$valStr</span></li>";
+    }
+    echo "</ul>";
+    
+    if (!$results['public_storage_is_link']) {
+        echo "<div style='background: #fee; padding: 20px; border: 1px solid red;'>";
+        echo "<h2>Issues Detected!</h2>";
+        echo "<p>The public storage link is missing or is a real directory (it should be a symlink).</p>";
+        echo "<a href='/debug-storage?fix=1' style='background: red; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>TRY TO FIX SYMLINK</a>";
+        echo "</div>";
+    } else {
+        echo "<h2 style='color: green;'>Symlink looks OK from PHP's perspective.</h2>";
+    }
+    
+    if (request('fixed')) {
+        echo "<p style='color: blue; font-weight: bold;'>Fix command was executed. Check results above.</p>";
+    }
+    
+    echo "<p><a href='/login'>Go back to Login</a></p>";
+    return "";
+});
+
 require __DIR__.'/auth.php';
