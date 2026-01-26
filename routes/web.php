@@ -76,6 +76,7 @@ Route::get('/debug-storage', function () {
     $results = [];
     $publicStorage = public_path('storage');
     $storageRoot = storage_path('app/public');
+    $companyPath = $storageRoot . '/company';
     
     // Check files and links
     $results['public_storage_exists'] = file_exists($publicStorage);
@@ -87,7 +88,14 @@ Route::get('/debug-storage', function () {
     
     $results['absolute_storage_exists'] = file_exists($storageRoot);
     $results['absolute_storage_writable'] = is_writable($storageRoot);
+    $results['company_folder_exists'] = file_exists($companyPath);
     
+    if (file_exists($companyPath)) {
+        $files = scandir($companyPath);
+        $results['company_files_count'] = count($files) - 2; // exclude . and ..
+        $results['sample_files'] = implode(', ', array_slice($files, 2, 5));
+    }
+
     // Get permissions and ownership
     if (file_exists($storageRoot)) {
         $results['storage_perms'] = substr(sprintf('%o', fileperms($storageRoot)), -4);
@@ -95,14 +103,14 @@ Route::get('/debug-storage', function () {
         $results['storage_group'] = posix_getgrgid(filegroup($storageRoot))['name'] ?? filegroup($storageRoot);
     }
 
-    // Check parent directories traversal (common cause for 403)
+    // Check parent directories traversal
     $pathParts = explode('/', realpath($storageRoot));
     $currentPath = '';
     $traversal = [];
     foreach ($pathParts as $part) {
         if (empty($part)) continue;
         $currentPath .= '/' . $part;
-        $traversal[$currentPath] = is_executable($currentPath); // 'x' bit allows traversal
+        $traversal[$currentPath] = is_executable($currentPath);
     }
     
     if (request()->has('fix')) {
@@ -115,15 +123,21 @@ Route::get('/debug-storage', function () {
                 }
             }
             \Illuminate\Support\Facades\Artisan::call('storage:link');
-            // Try to set permissions to 755
-            @chmod($storageRoot, 0755);
+            
+            // Recursive permissions fix
+            $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($storageRoot));
+            foreach ($it as $item) {
+                chmod($item, 0755);
+            }
+            chmod($storageRoot, 0755);
+            
             return redirect('/debug-storage?fixed=1');
         } catch (\Exception $e) {
             return "Error fixing symlink: " . $e->getMessage();
         }
     }
 
-    echo "<h1>Enhanced Diagnostic Info</h1>";
+    echo "<h1>Final Diagnostic Info</h1>";
     echo "<ul style='font-family: monospace; font-size: 1.1rem; line-height: 1.5;'>";
     foreach ($results as $key => $value) {
         if (is_bool($value)) {
@@ -136,25 +150,19 @@ Route::get('/debug-storage', function () {
     }
     echo "</ul>";
 
-    echo "<h3>Parent Directory Traversal (Must be YES for Nginx to reach file)</h3>";
+    echo "<h3>Parent Directory Traversal</h3>";
     echo "<ul style='font-family: monospace;'>";
     foreach ($traversal as $path => $canTraverse) {
         $color = $canTraverse ? 'green' : 'red';
-        $status = $canTraverse ? 'YES' : 'NO (Possible 403 cause)';
+        $status = $canTraverse ? 'YES' : 'NO';
         echo "<li>$path: <span style='color: $color'>$status</span></li>";
     }
     echo "</ul>";
     
-    if (!$results['public_storage_is_link']) {
-        echo "<div style='background: #fee; padding: 20px; border: 1px solid red;'>";
-        echo "<h2>Issues Detected!</h2>";
-        echo "<p>The public storage link is missing or invalid.</p>";
-        echo "<a href='/debug-storage?fix=1' style='background: red; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>RECREATE SYMLINK & RESET PERMS</a>";
-        echo "</div>";
-    } else {
-        echo "<h2 style='color: green;'>Symlink exists. If 403 persists, check 'Parent Directory Traversal' above.</h2>";
-        echo "<a href='/debug-storage?fix=1' style='background: orange; color: black; padding: 5px 10px; text-decoration: none; border-radius: 5px;'>Force Refresh Symlink/Perms</a>";
-    }
+    echo "<div style='background: #eee; padding: 20px; border: 1px solid #ccc;'>";
+    echo "<h2>Actions</h2>";
+    echo "<a href='/debug-storage?fix=1' style='background: #4A90E2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>FORCE RECREATE SYMLINK & FIX ALL PERMS RECURSIVELY</a>";
+    echo "</div>";
     
     echo "<p><a href='/login'>Go back to Login</a></p>";
     return "";
