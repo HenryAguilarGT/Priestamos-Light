@@ -74,6 +74,7 @@ Route::post('/api/leads', [\App\Http\Controllers\Admin\LeadsController::class, '
 // Temporary Production Diagnostic Route (Delete after fix)
 Route::get('/debug-storage', function () {
     $results = [];
+    $publicPath = public_path();
     $publicStorage = public_path('storage');
     $storageRoot = storage_path('app/public');
     $companyPath = $storageRoot . '/company';
@@ -83,88 +84,72 @@ Route::get('/debug-storage', function () {
     $results['public_storage_is_link'] = is_link($publicStorage);
     if ($results['public_storage_is_link']) {
         $results['link_target'] = readlink($publicStorage);
-        $results['target_matches_expected'] = (realpath($results['link_target']) === realpath($storageRoot));
+        $results['is_relative'] = (substr($results['link_target'], 0, 1) !== '/');
     }
     
     $results['absolute_storage_exists'] = file_exists($storageRoot);
-    $results['absolute_storage_writable'] = is_writable($storageRoot);
-    $results['company_folder_exists'] = file_exists($companyPath);
     
     if (file_exists($companyPath)) {
-        $files = scandir($companyPath);
-        $results['company_files_count'] = count($files) - 2; // exclude . and ..
-        $results['sample_files'] = implode(', ', array_slice($files, 2, 5));
+        $files = array_diff(scandir($companyPath), ['.', '..']);
+        $results['company_files_count'] = count($files);
+        if ($results['company_files_count'] > 0) {
+            $sampleFile = reset($files);
+            $samplePath = $companyPath . '/' . $sampleFile;
+            $results['sample_file'] = $sampleFile;
+            $results['can_php_read_file'] = is_readable($samplePath);
+            // Attempt to get a tiny bit of content to be sure
+            $results['file_head'] = bin2hex(file_get_contents($samplePath, false, null, 0, 10));
+        }
     }
 
-    // Get permissions and ownership
-    if (file_exists($storageRoot)) {
-        $results['storage_perms'] = substr(sprintf('%o', fileperms($storageRoot)), -4);
-        $results['storage_owner'] = posix_getpwuid(fileowner($storageRoot))['name'] ?? fileowner($storageRoot);
-        $results['storage_group'] = posix_getgrgid(filegroup($storageRoot))['name'] ?? filegroup($storageRoot);
-    }
-
-    // Check parent directories traversal
-    $pathParts = explode('/', realpath($storageRoot));
-    $currentPath = '';
-    $traversal = [];
-    foreach ($pathParts as $part) {
-        if (empty($part)) continue;
-        $currentPath .= '/' . $part;
-        $traversal[$currentPath] = is_executable($currentPath);
-    }
-    
     if (request()->has('fix')) {
         try {
-            if (file_exists($publicStorage)) {
-                if (is_link($publicStorage) || !is_dir($publicStorage)) {
-                    unlink($publicStorage);
+            // 1. Remove existing symlink/folder
+            if (file_exists($publicStorage) || is_link($publicStorage)) {
+                if (PHP_OS_FAMILY === 'Windows') {
+                    // For Windows local compat if needed
+                    is_dir($publicStorage) ? rmdir($publicStorage) : unlink($publicStorage);
                 } else {
-                    rename($publicStorage, $publicStorage . '_backup_' . time());
+                    exec("rm -rf " . escapeshellarg($publicStorage));
                 }
             }
-            \Illuminate\Support\Facades\Artisan::call('storage:link');
             
-            // Recursive permissions fix
-            $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($storageRoot));
-            foreach ($it as $item) {
-                chmod($item, 0755);
+            // 2. Create RELATIVE symlink (Standard for Linux production)
+            // Target: ../storage/app/public  -> Link: public/storage
+            if (PHP_OS_FAMILY !== 'Windows') {
+                exec("ln -s ../storage/app/public " . escapeshellarg($publicStorage));
+            } else {
+                \Illuminate\Support\Facades\Artisan::call('storage:link');
             }
-            chmod($storageRoot, 0755);
+            
+            // 3. Permissions (Silently try)
+            @exec("chmod -R 755 " . escapeshellarg($storageRoot));
             
             return redirect('/debug-storage?fixed=1');
         } catch (\Exception $e) {
-            return "Error fixing symlink: " . $e->getMessage();
+            return "Error fixing: " . $e->getMessage();
         }
     }
 
-    echo "<h1>Final Diagnostic Info</h1>";
-    echo "<ul style='font-family: monospace; font-size: 1.1rem; line-height: 1.5;'>";
+    echo "<h1>Production Storage Diagnostic</h1>";
+    echo "<ul style='font-family: monospace; font-size: 1.1rem;'>";
     foreach ($results as $key => $value) {
-        if (is_bool($value)) {
-            $valStr = $value ? 'YES' : 'NO';
-            $color = $value ? 'green' : 'red';
-            echo "<li><strong>$key:</strong> <span style='color: $color'>$valStr</span></li>";
-        } else {
-            echo "<li><strong>$key:</strong> $value</li>";
-        }
+        $color = ($value === true) ? 'green' : (($value === false) ? 'red' : 'inherit');
+        $valStr = is_bool($value) ? ($value ? 'YES' : 'NO') : $value;
+        echo "<li><strong>$key:</strong> <span style='color: $color'>$valStr</span></li>";
     }
     echo "</ul>";
 
-    echo "<h3>Parent Directory Traversal</h3>";
-    echo "<ul style='font-family: monospace;'>";
-    foreach ($traversal as $path => $canTraverse) {
-        $color = $canTraverse ? 'green' : 'red';
-        $status = $canTraverse ? 'YES' : 'NO';
-        echo "<li>$path: <span style='color: $color'>$status</span></li>";
-    }
-    echo "</ul>";
-    
-    echo "<div style='background: #eee; padding: 20px; border: 1px solid #ccc;'>";
-    echo "<h2>Actions</h2>";
-    echo "<a href='/debug-storage?fix=1' style='background: #4A90E2; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>FORCE RECREATE SYMLINK & FIX ALL PERMS RECURSIVELY</a>";
+    echo "<div style='background: #f0f7ff; padding: 20px; border: 1px solid #007bff; margin: 20px 0;'>";
+    echo "<h2>Pro-Active Fix</h2>";
+    echo "<p>This will delete the current link and create a <strong>relative</strong> symlink, which Nginx prefers.</p>";
+    echo "<a href='/debug-storage?fix=1' style='background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;'>FIX USING RELATIVE SYMLINK</a>";
     echo "</div>";
     
-    echo "<p><a href='/login'>Go back to Login</a></p>";
+    if (request('fixed')) {
+        echo "<p style='color: blue; border: 1px solid blue; padding: 10px;'>Command executed. If logos still don't show, check if Nginx has 'disable_symlinks' set to 'on'.</p>";
+    }
+    
     return "";
 });
 
